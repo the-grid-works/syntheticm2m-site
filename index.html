@@ -16,11 +16,11 @@
 <meta property="og:url" content="https://syntheticm2m.com/">
 <meta property="og:title" content="Synthetic M2M | Product studio for apps, AI and automation">
 <meta property="og:description" content="Synthetic M2M is a product studio. We design, build and launch apps, AI chat apps, web platforms, automation and video.">
-<meta property="og:image" content="https://syntheticm2m.com/media/m2m-film-30-poster.jpg">
+<meta property="og:image" content="https://syntheticm2m.com/media/m2m-brand-film-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Synthetic M2M | Product studio for apps, AI and automation">
 <meta name="twitter:description" content="Synthetic M2M is a product studio. We design, build and launch apps, AI chat apps, web platforms, automation and video.">
-<meta name="twitter:image" content="https://syntheticm2m.com/media/m2m-film-30-poster.jpg">
+<meta name="twitter:image" content="https://syntheticm2m.com/media/m2m-brand-film-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -111,6 +111,8 @@ section{padding:112px 0;position:relative}
 .sv p{color:var(--mute);font-size:.95rem}
 
 /* work */
+#film .film{max-width:960px;margin-top:28px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 80px -30px rgba(49,184,198,.35)}
+#film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #work{background:var(--bg2);border-block:1px solid var(--line)}
 .wk-grid{display:grid;gap:14px;margin-top:52px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:640px){.wk-grid{grid-template-columns:repeat(3,1fr)}}
@@ -289,6 +291,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <span class="mono">Portfolio</span>
     <h2>Selected work</h2>
     <div class="wk-grid" id="wkgrid"></div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap">
+    <span class="mono">Film</span>
+    <h2>Our work in 30 seconds</h2>
+    <div class="film"><video controls playsinline preload="none" poster="media/m2m-brand-film-poster.jpg" aria-label="Synthetic M2M brand film, 30 seconds"><source src="media/m2m-brand-film.mp4" type="video/mp4"></video></div>
   </div>
 </section>
 
