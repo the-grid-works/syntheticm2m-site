@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Synthetic M2M | Product studio for apps, AI and automation</title>
+<meta name="description" content="Synthetic M2M is a product studio. We design, build and launch apps, AI chat apps, web platforms, automation and video.">
+<link rel="canonical" href="https://syntheticm2m.com/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#050607">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syntheticm2m.com/">
+<meta property="og:title" content="Synthetic M2M | Product studio for apps, AI and automation">
+<meta property="og:description" content="Synthetic M2M is a product studio. We design, build and launch apps, AI chat apps, web platforms, automation and video.">
+<meta property="og:image" content="https://syntheticm2m.com/media/m2m-brand-film-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Synthetic M2M | Product studio for apps, AI and automation">
+<meta name="twitter:description" content="Synthetic M2M is a product studio. We design, build and launch apps, AI chat apps, web platforms, automation and video.">
+<meta name="twitter:image" content="https://syntheticm2m.com/media/m2m-brand-film-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050607; --bg2:#0a0c0d; --card:#161919; --card2:#1f2222;
+  --cy:#31b8c6; --cy2:#7fd9e2; --ink:#ffffff; --mute:#a3adb0;
+  --line:rgba(255,255,255,.1); --line2:rgba(49,184,198,.4);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cy)}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05;font-weight:700}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:20ch;margin-top:12px}
+section{padding:112px 0;position:relative}
+@media(max-width:700px){section{padding:80px 0}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn-p{background:var(--cy);color:#02181b}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(49,184,198,.38);background:var(--cy2)}
+.btn-g{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--cy);background:rgba(49,184,198,.1);transform:translateY(-2px)}
+
+.nav{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:50%;border:2px solid var(--cy);position:relative}
+.logo i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--cy)}
+.nav ul{display:none;list-style:none;gap:28px}
+.nav ul a{text-decoration:none;color:var(--mute);font-size:.94rem;font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 20px;font-size:.92rem}
+@media(min-width:760px){.nav ul{display:flex}}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;padding:0;background:radial-gradient(900px 600px at 70% 45%,rgba(49,184,198,.09),transparent 65%),#000;overflow:hidden}
+.hero-copy{position:relative;z-index:3;padding:40px 0 48px;pointer-events:none}
+.hero-copy .in{max-width:560px}
+.hero-copy a,.hero-copy button{pointer-events:auto}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.7rem);margin:16px 0 18px;text-wrap:balance}
+.hero .sub{color:var(--mute);font-size:1.05rem;max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hint{margin-top:22px;color:var(--mute);font-size:.82rem;display:flex;align-items:center;gap:8px}
+.hint b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.stage{position:relative;z-index:1;order:-1;height:520px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cards{position:absolute;inset:0}
+.gc{position:absolute;left:0;top:0;width:160px;height:208px;will-change:transform;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.gc .in{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden;background:var(--card2);padding:12px;border:1px solid rgba(255,255,255,.1);box-shadow:0 15px 30px rgba(0,0,0,.6);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.gc:hover .in,.gc:focus-visible .in{transform:scale(1.15);border:2px solid rgba(49,184,198,.55);box-shadow:0 25px 50px rgba(49,184,198,.5),0 0 30px rgba(49,184,198,.3)}
+.gc:focus-visible{outline:none}
+.gc img{width:100%;height:136px;object-fit:cover;object-position:top center;border-radius:6px;background:#0c0e0e;pointer-events:none}
+.gc .t{display:block;margin-top:6px;text-align:center;font-size:.76rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc .k{display:block;text-align:center;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{position:absolute;z-index:6;right:16px;bottom:16px;display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(22,25,25,.85);color:var(--ink);font-size:1.15rem;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.ctl button:hover{border-color:var(--cy);background:rgba(49,184,198,.18);transform:scale(1.06)}
+@media(min-width:900px){
+  .hero{min-height:780px}
+  .stage{position:absolute;inset:0;height:auto;order:0}
+  .hero-copy{padding:130px 0 130px}
+  .hero-copy::before{content:"";position:absolute;left:-200px;top:0;bottom:0;width:calc(100% + 400px);background:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 28%,rgba(0,0,0,0) 62%);z-index:-1;pointer-events:none}
+}
+
+/* band */
+.band{padding:36px 0;border-block:1px solid var(--line);background:var(--bg2)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.band .mono{margin-right:10px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.86rem;font-weight:500;color:var(--mute)}
+
+/* services */
+.sv-grid{display:grid;gap:18px;margin-top:52px}
+@media(min-width:640px){.sv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.sv-grid{grid-template-columns:repeat(3,1fr)}}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:border-color .25s,transform .25s}
+.sv:hover{border-color:var(--line2);transform:translateY(-3px)}
+.sv svg{width:30px;height:30px;stroke:var(--cy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.sv h3{font-size:1.15rem;margin-bottom:6px;letter-spacing:-.02em}
+.sv p{color:var(--mute);font-size:.95rem}
+
+/* work */
+#film .film{max-width:960px;margin-top:28px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 80px -30px rgba(49,184,198,.35)}
+#film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+#work{background:var(--bg2);border-block:1px solid var(--line)}
+.wk-grid{display:grid;gap:14px;margin-top:52px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.wk-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.wk-grid{grid-template-columns:repeat(5,1fr)}}
+.wk{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 12px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s}
+.wk:hover,.wk:focus-visible{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 18px 40px rgba(49,184,198,.14)}
+.wk img{width:72px;height:72px;border-radius:16px;object-fit:cover;object-position:top center;background:#0c0e0e}
+.wk span{font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+
+/* process */
+.steps{display:grid;gap:18px;margin-top:52px;counter-reset:s}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}}
+.st{border-top:1px solid var(--line2);padding-top:22px}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--cy);font-size:.8rem;letter-spacing:.12em}
+.st h3{font-size:1.3rem;margin:10px 0 8px;letter-spacing:-.02em}
+.st p{color:var(--mute);font-size:.96rem}
+
+/* contact */
+#contact{background:var(--bg2);border-top:1px solid var(--line);text-align:left}
+.ct-sub{color:var(--mute);font-size:1.1rem;margin-top:16px;max-width:46ch}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
+.addr{font-family:var(--mono);font-size:clamp(1rem,2.6vw,1.35rem);padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);user-select:all;-webkit-user-select:all;word-break:break-all}
+.note{min-height:1.6em;margin-top:18px;color:var(--cy2);font-size:.92rem}
+
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* panel */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px;overflow-y:auto}
+.modal.on{display:flex}
+.mbox{position:relative;width:min(560px,100%);margin:auto}
+.mcard{position:relative;background:var(--card);border-radius:22px;padding:28px;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.mhead{display:flex;gap:16px;align-items:center;padding-right:36px}
+.mhead img{width:72px;height:72px;border-radius:16px;object-fit:cover;object-position:top center;flex:none;background:#0c0e0e}
+.mhead h3{font-size:1.5rem;letter-spacing:-.03em}
+.mcard .mp{color:var(--mute);margin:18px 0 18px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots.one{grid-template-columns:1fr}
+.shots div{height:230px;border-radius:12px;overflow:hidden;background:#0c0e0e;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.shots img{width:100%;height:100%;object-fit:contain}
+.shots.one img{object-fit:cover;object-position:top center}
+.pbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pbadges .badge{padding:5px 12px;font-size:.8rem}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mrow .btn{flex:1 1 180px}
+.mclose{position:absolute;top:14px;right:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.05);color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+.mclose:hover{border-color:var(--cy);color:var(--cy)}
+@media(max-width:480px){.mcard{padding:20px}.shots div{height:190px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* form */
+.formwrap{margin-top:36px;max-width:760px}
+.frow{display:grid;gap:0 18px;grid-template-columns:1fr}
+@media(min-width:700px){.frow{grid-template-columns:1fr 1fr}}
+.fld{margin-top:18px}
+.fld label{display:block;font-size:.92rem;font-weight:600;margin-bottom:8px}
+.fld .opt{font-weight:400;color:var(--mute)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:12px 16px;font-size:16px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--cy) 50%),linear-gradient(135deg,var(--cy) 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.fld select option{background:#161919;color:#fff}
+.fld textarea{resize:vertical;min-height:130px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--cy);outline-offset:1px;border-color:var(--cy)}
+.fld .bad{border-color:#f0a35e}
+.err{margin-top:6px;color:#f4b27a;font-size:.88rem}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.fact{margin-top:24px}
+.fact .btn{min-width:200px}
+.fact .btn:disabled{opacity:.7;cursor:progress;transform:none;box-shadow:none}
+.ferr{margin-top:14px;color:#f4b27a;font-size:.95rem}
+.ferr:empty{display:none}
+.thanks{padding:28px;border:1px solid var(--line2);border-radius:18px;background:var(--card)}
+.thanks h3{font-size:1.5rem;margin-bottom:8px}
+.thanks p{color:var(--mute)}
+.thanks:focus{outline:none}
+.mailrow{margin-top:28px}
+.addr{font-size:clamp(.95rem,2.4vw,1.15rem)}
+.frow2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.flinks a{color:var(--mute);text-decoration:none}
+.flinks a:hover{color:var(--ink);text-decoration:underline}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Synthetic M2M",
+  "url": "https://syntheticm2m.com/",
+  "logo": "https://syntheticm2m.com/icon-512.png",
+  "sameAs": [
+    "https://github.com/the-grid-works"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Synthetic M2M",
+  "url": "https://syntheticm2m.com/"
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Synthetic M2M</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="/apps/">Apps</a></li>
+    </ul>
+    <a class="btn btn-p" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <div class="stage" id="stage" aria-label="Gallery of our live products. Drag to turn it, tap a tile to open it.">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="cards" id="cards"></div>
+    <div class="ctl">
+      <button type="button" id="bl" aria-label="Turn gallery left">&larr;</button>
+      <button type="button" id="br" aria-label="Turn gallery right">&rarr;</button>
+      <button type="button" id="bm" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="bp" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <div class="wrap"><div class="in">
+      <span class="mono">Product studio · Apps · AI · Automation</span>
+      <h1>We design, build and launch software that runs your business.</h1>
+      <p class="sub">One team for strategy, design, engineering, testing and launch. Our products are live on the App Store, Google Play, Microsoft Store, Amazon Fire TV and inside ChatGPT.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#contact">Start a project</a>
+        <a class="btn btn-g" href="#work">Explore our work</a>
+      </div>
+      <p class="hint"><b></b>Drag to explore. Tap any product to open it.</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <span class="mono">Shipped and live on</span>
+    <span class="badge">App Store</span>
+    <span class="badge">Google Play</span>
+    <span class="badge">Microsoft Store</span>
+    <span class="badge">Amazon Fire TV</span>
+    <span class="badge">ChatGPT</span>
+    <span class="badge">YouTube</span>
+    <span class="badge">The web</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="mono">Services</span>
+    <h2>What our team builds</h2>
+    <div class="sv-grid">
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Mobile apps</h3><p>iPhone and Android, from first sketch to store launch.</p></div>
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Desktop and TV apps</h3><p>Windows, Fire TV and Android TV.</p></div>
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4 4v-4H4z"/><path d="M8 10.5h8"/></svg><h3>AI chat apps</h3><p>Your product inside ChatGPT, answering from your data.</p></div>
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>Web platforms</h3><p>Customer portals, dashboards and paid tools.</p></div>
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 17h10"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 12h13"/></svg><h3>Automation and data</h3><p>Workflows and data pipelines that run around the clock.</p></div>
+      <div class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><h3>Video and motion</h3><p>Brand films and channels that keep people watching.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <span class="mono">Portfolio</span>
+    <h2>Selected work</h2>
+    <div class="wk-grid" id="wkgrid"></div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap">
+    <span class="mono">Film</span>
+    <h2>Our work in 30 seconds</h2>
+    <div class="film"><video controls playsinline preload="none" poster="media/m2m-brand-film-poster.jpg" aria-label="Synthetic M2M brand film, 30 seconds"><source src="media/m2m-brand-film.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <span class="mono">Process</span>
+    <h2>How we deliver</h2>
+    <div class="steps">
+      <div class="st"><h3>Discover</h3><p>Tell us the goal. We scope it in writing.</p></div>
+      <div class="st"><h3>Design</h3><p>You review clickable designs before we build.</p></div>
+      <div class="st"><h3>Build and test</h3><p>Every screen tested on every device size.</p></div>
+      <div class="st"><h3>Launch and support</h3><p>We ship it live and keep watching it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="mono">Contact</span>
+    <h2>Have a project in mind?</h2>
+    <p class="ct-sub">Tell us what you need. Our team replies with a plan.</p>
+    <div class="formwrap" id="formwrap">
+    <form id="cf" novalidate>
+      <div class="frow">
+        <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+      </div>
+      <div class="frow">
+        <div class="fld"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
+        <div class="fld"><label for="f-service">What do you need?</label>
+          <select id="f-service" name="service" required aria-describedby="e-service">
+            <option value="">Choose one</option>
+            <option>Mobile app</option>
+            <option>Desktop or TV app</option>
+            <option>AI chat app</option>
+            <option>Web platform</option>
+            <option>Automation and data</option>
+            <option>Video and motion</option>
+            <option>Something else</option>
+          </select><p class="err" id="e-service" role="alert"></p></div>
+      </div>
+      <div class="fld"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required aria-describedby="e-message"></textarea><p class="err" id="e-message" role="alert"></p></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="fact"><button type="submit" class="btn btn-p" id="fsend">Send message</button></div>
+      <p class="ferr" id="ferr" role="alert"></p>
+    </form>
+    </div>
+    <div class="mailrow">
+      <span class="addr" id="addr">sales@syntheticm2m.com</span>
+      <button type="button" class="btn btn-g" id="cpe">Copy email</button>
+    </div>
+    <p class="note" id="note" role="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow2">
+      <span>Synthetic M2M LLC &copy; 2026</span>
+      <nav class="flinks" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a href="/apps/">Apps</a>
+        <a href="/5-hour-audit/">5-Hour Audit</a>
+        <a href="/app-development/">App Development</a>
+        <a href="/business-automation/">Business Automation</a>
+        <a href="/automatizacion-pymes-barranquilla/">Espa&ntilde;ol: Barranquilla</a>
+        <a href="/peekweek/privacy/">Peekweek privacy</a>
+        <a href="/pairquest/privacy/">Pair Quest privacy</a>
+      </nav>
+      <span>sales@syntheticm2m.com</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <div class="mcard" id="mc">
+      <button type="button" class="mclose" id="mx" aria-label="Close">&times;</button>
+      <div class="mhead"><img id="mi" src="/media/home/icon-soldboard-1024.png" width="72" height="72" alt=""><div><span class="mono" id="mk"></span><h3 id="mt"></h3></div></div>
+      <p class="mp" id="md"></p>
+      <div class="shots" id="ms"></div>
+      <div class="pbadges" id="mb"></div>
+      <div class="mrow"><a class="btn btn-p" id="ml2" href="#" target="_blank" rel="noopener">Open live</a><button type="button" class="btn btn-g" id="mpj">Start a project like this</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var A="/media/home/";
+  var P={
+    sold:{sv:"AI chat app",n:"Soldboard",k:"Chat app",d:"Ask what a used car really sold for, right inside ChatGPT.",i:"icon-soldboard-1024.png",s:["shot-soldboard-card-light.webp","shot-soldboard-card-dark.webp"],b:["ChatGPT"],u:"https://chatgpt.com/plugins/plugin_asdk_app_6b032d5e8abc819197bfb56881384267"},
+    pala:{sv:"Mobile app",n:"Palabrazo",k:"iPhone, Android",d:"One Spanish word a day, six tries, no ads.",i:"icon-palabrazo.png",s:["shot-palabrazo-ios-1.jpg","shot-palabrazo-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/palabrazo-spanish-word-game/id6811220066"},
+    pairs:{sv:"Mobile app",n:"Lingo Pairs",k:"iPhone, Android",d:"Pair words and real sentences in any two of 20 languages.",i:"icon-lingopairs.png",s:["shot-lingopairs-ios-1.jpg","shot-lingopairs-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/lingo-pairs-language-game/id6797565158"},
+    fly:{sv:"Mobile app",n:"LingoFlyer",k:"iPhone, Android",d:"Fly a wingsuit through the right translation.",i:"icon-lingoflyer.png",s:["shot-lingoflyer-ios-1.jpg","shot-lingoflyer-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/lingoflyer-language-game/id6805122226"},
+    crab:{sv:"Mobile app",n:"Crabwise",k:"iPhone, Android",d:"An offline flight computer for student and private pilots.",i:"icon-crabwise.png",s:["shot-crabwise-ios-1.jpg","shot-crabwise-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/crabwise-e6b-flight-computer/id6813311167"},
+    tec:{sv:"Mobile app",n:"Teclita",k:"iPhone, Android",d:"Three short piano ear-training puzzles a day. Pay once.",i:"icon-teclita.png",s:["shot-teclita-ios-1.jpg","shot-teclita-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/teclita-ear-trainer-game/id6812395151"},
+    kas:{sv:"Mobile app",n:"Kassenblatt",k:"iPhone, Android",d:"A cash book for market stalls and small shops. Works offline.",i:"icon-kassenblatt.png",s:["shot-kassenblatt-ios-1.jpg","shot-kassenblatt-ios-2.jpg"],b:["App Store","Google Play"],u:"https://apps.apple.com/us/app/kassenblatt-cash-book/id6822576564"},
+    soli:{sv:"Mobile app",n:"Solipalabra",k:"Google Play",d:"Spanish word solitaire with picture cards. No ads.",i:"icon-solipalabra.png",s:["shot-solipalabra-play-1.jpg","shot-solipalabra-play-2.jpg"],b:["Google Play"],u:"https://play.google.com/store/apps/details?id=com.syntheticm2m.solipalabra"},
+    pq:{sv:"Desktop or TV app",n:"Pair Quest",k:"Fire TV, Android TV",d:"A family word-match game for the TV, played with the remote.",i:"icon-pairquest.png",s:["shot-pairquest-play-2.jpg","shot-pairquest-play-1.jpg"],b:["Amazon Fire TV","Google Play (Android TV)"],u:"https://www.amazon.com/dp/B0HRHVRFSQ"},
+    peek:{sv:"Desktop or TV app",n:"Peekweek",k:"Microsoft Store",d:"A paper-style planner that slides out from the screen edge.",i:"icon-peekweek.png",s:["shot-peekweek-1.jpg","shot-peekweek-2.jpg"],b:["Microsoft Store"],u:"https://apps.microsoft.com/detail/9PGF1PFTF3H1"},
+    arb:{sv:"Web platform",n:"Arbitration Desk",k:"Web app",d:"Check an arbitration offer against the auction's own written rules.",i:"shot-arbdesk-web-mobile.webp",s:["shot-arbdesk-web.webp","shot-arbdesk-web-mobile.webp"],b:["The web"],u:"https://vinbaba.com"},
+    alt:{sv:"Web platform",n:"Alt-Data Signal Hub",k:"Web dashboard",d:"A daily dashboard of market signals from public sources. Data only, not advice.",i:"shot-altdata-web.webp",s:["shot-altdata-web.webp"],b:["The web"],u:"https://altdata.syntheticm2m.com"},
+    lon:{sv:"Web platform",n:"Am I Healthy Around the World?",k:"Web app",d:"Type in your health numbers and see how 249 countries score you, each by its own official rules. For fun, not medical advice.",i:"icon-longevity.png",s:["shot-longevity-web.webp","shot-longevity-web-mobile.webp"],b:["The web"],u:"https://longevity.syntheticm2m.com"},
+    cmm:{sv:"Video and motion",n:"Car Money Math",k:"YouTube",d:"Car deals with real numbers. Explainer videos that turn numbers into a clear story.",i:"yt-carmoneymath-avatar.jpg",s:["yt-carmoneymath-1-thumb.jpg","yt-carmoneymath-2-thumb.jpg"],b:["YouTube"],u:"https://www.youtube.com/@carmoneymath"},
+    lom:{sv:"Video and motion",n:"Luck or Math",k:"YouTube",d:"10,000 people. One money choice. Simulation videos with animated charts.",i:"yt-luckormath-avatar.jpg",s:["yt-lom-1-thumb.jpg","yt-lom-2-thumb.jpg"],b:["YouTube"],u:"https://www.youtube.com/@luckormath"},
+    sym:{sv:"Video and motion",n:"Suerte o Mates",k:"YouTube",d:"The Spanish-language sister channel of Luck or Math.",i:"yt-suerteomates-avatar.jpg",s:["yt-suerteomates-1-thumb.jpg","yt-suerteomates-2-thumb.jpg"],b:["YouTube"],u:"https://www.youtube.com/@SuerteoMates"}
+  };
+  var C=[
+    ["sold","icon-soldboard-1024.png"],["pala","shot-palabrazo-ios-1.jpg"],["peek","shot-peekweek-1.jpg"],["fly","icon-lingoflyer.png"],
+    ["cmm","yt-carmoneymath-1-thumb.jpg"],["tec","shot-teclita-ios-1.jpg"],["arb","shot-arbdesk-web.webp"],["crab","icon-crabwise.png"],
+    ["pq","shot-pairquest-play-2.jpg"],["pairs","shot-lingopairs-ios-1.jpg"],["alt","shot-altdata-web.webp"],["kas","icon-kassenblatt.png"],
+    ["lom","yt-lom-1-thumb.jpg"],["soli","shot-solipalabra-play-1.jpg"],["peek","icon-peekweek.png"],["sold","shot-soldboard-card-dark.webp"],
+    ["fly","shot-lingoflyer-ios-1.jpg"],["sym","yt-suerteomates-1-thumb.jpg"],["pala","icon-palabrazo.png"],["crab","shot-crabwise-ios-1.jpg"],
+    ["pairs","icon-lingopairs.png"],["kas","shot-kassenblatt-ios-1.jpg"],["pq","icon-pairquest.png"],["tec","icon-teclita.png"],
+    ["lom","yt-lom-2-thumb.jpg"],["soli","icon-solipalabra.png"],["lon","shot-longevity-web.webp"],["lon","icon-longevity.png"]
+  ];
+  var ORDER=["sold","peek","pq","pala","pairs","fly","crab","tec","kas","soli","arb","alt","lon","cmm","lom","sym"];
+
+  /* work grid */
+  var wg=document.getElementById("wkgrid");
+  ORDER.forEach(function(key){
+    var p=P[key],b=document.createElement("button");
+    b.type="button";b.className="wk";b.setAttribute("aria-label",p.n+": open details");
+    b.innerHTML='<img src="'+A+p.i+'" alt="" width="72" height="72"><span>'+p.n+'</span>';
+    b.addEventListener("click",function(e){openM(key,e.currentTarget)});
+    wg.appendChild(b);
+  });
+
+  /* sphere */
+  var stage=document.getElementById("stage"),cv=document.getElementById("bg"),ctx=cv.getContext("2d"),box=document.getElementById("cards");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var N=C.length,els=[],pts=[],gold=(1+Math.sqrt(5))/2;
+  var rnd=function(i){var x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+  for(var i=0;i<N;i++){
+    var h=1-i/(N-1)*2,r=Math.sqrt(Math.max(0,1-h*h)),th=2*Math.PI*i/gold,R=(12+(i%3)*4)*1.1;
+    pts.push({x:Math.cos(th)*r*R,y:h*R,z:Math.sin(th)*r*R});
+    var p=P[C[i][0]],b=document.createElement("button");
+    b.type="button";b.className="gc";b.setAttribute("aria-label",p.n+": open details");
+    b.innerHTML='<span class="in"><img src="'+A+C[i][1]+'" alt="" width="136" height="136" draggable="false"><span class="t">'+p.n+'</span><span class="k">'+p.k+'</span></span>';
+    (function(key){b.addEventListener("click",function(e){if(moved){e.preventDefault();return}openM(key,e.currentTarget)})})(C[i][0]);
+    box.appendChild(b);els.push(b);
+  }
+  var stars=[];for(var s=0;s<110;s++)stars.push([rnd(s+1),rnd(s+300),.4+rnd(s+700)*1.1,.25+rnd(s+900)*.6]);
+  var yaw=.6,pit=.25,vy=0,vp=0,zoom=1,W=0,H=0,dpr=1,dragging=false,hover=false,modalOn=false,visible=true,raf=0,moved=false;
+  function size(){var r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=W*dpr;cv.height=H*dpr;draw()}
+  function rot(x,y,z){var ca=Math.cos(yaw),sa=Math.sin(yaw),x1=x*ca+z*sa,z1=-x*sa+z*ca,cb=Math.cos(pit),sb=Math.sin(pit);return[x1,y*cb-z1*sb,y*sb+z1*cb]}
+  var CAM=46;
+  function geom(){
+    var wide=W>=900,cx=wide?W*.72:W/2,cy=H/2;
+    var u=(wide?Math.min(W*.46,H*.9):Math.min(W*.7,H*.9))/48*zoom;
+    var w0=Math.max(92,Math.min(150,u*7.4));
+    return{cx:cx,cy:cy,u:u,k:w0/160};
+  }
+  function sphere(g,R,a){
+    ctx.strokeStyle="rgba(49,184,198,"+a+")";ctx.lineWidth=1;ctx.beginPath();
+    var i,j,q;
+    for(i=1;i<8;i++){var ph=Math.PI*i/8,rr=R*Math.sin(ph),yy=R*Math.cos(ph);
+      for(j=0;j<=40;j++){q=rot(rr*Math.cos(j/40*6.2832),yy,rr*Math.sin(j/40*6.2832));var s=CAM/(CAM-q[2]);
+        var X=g.cx+q[0]*s*g.u,Y=g.cy-q[1]*s*g.u;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}}
+    for(i=0;i<6;i++){var t=Math.PI*i/6;
+      for(j=0;j<=40;j++){var f=j/40*6.2832;q=rot(R*Math.sin(f)*Math.cos(t),R*Math.cos(f),R*Math.sin(f)*Math.sin(t));var s2=CAM/(CAM-q[2]);
+        var X2=g.cx+q[0]*s2*g.u,Y2=g.cy-q[1]*s2*g.u;j?ctx.lineTo(X2,Y2):ctx.moveTo(X2,Y2)}}
+    ctx.stroke();
+  }
+  function draw(){
+    var g=geom();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var st=stars[i];ctx.fillStyle="rgba(255,255,255,"+st[3]+")";ctx.fillRect(st[0]*W,st[1]*H,st[2],st[2])}
+    var gr=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,g.u*7);gr.addColorStop(0,"rgba(49,184,198,.35)");gr.addColorStop(1,"rgba(49,184,198,0)");
+    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    sphere(g,13.2,.16);sphere(g,17.6,.1);sphere(g,22,.07);
+    for(var n=0;n<N;n++){
+      var q=rot(pts[n].x,pts[n].y,pts[n].z),s=CAM/(CAM-q[2]),sc=g.k*s;
+      var X=g.cx+q[0]*s*g.u-80,Y=g.cy-q[1]*s*g.u-104;
+      var e=els[n];e.style.transform="translate3d("+X.toFixed(1)+"px,"+Y.toFixed(1)+"px,0) scale("+sc.toFixed(3)+")";
+      e.style.zIndex=String(1000+Math.round(q[2]*10));
+      e.style.opacity=(0.45+0.55*Math.min(1,Math.max(0,(q[2]+24)/40))).toFixed(2);
+    }
+  }
+  var last=0;
+  function loop(t){
+    raf=0;var dt=Math.min(.05,(t-last)/1000||0);last=t;var active=false;
+    if(!dragging){
+      if(Math.abs(vy)>.0002||Math.abs(vp)>.0002){yaw+=vy;pit=Math.max(-1.2,Math.min(1.2,pit+vp));vy*=.94;vp*=.94;active=true}
+      else if(!reduce&&!hover&&!modalOn){yaw+=dt*.1;active=true}
+    }
+    draw();
+    if((active||dragging)&&visible)raf=requestAnimationFrame(loop);
+  }
+  function kick(){if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(loop)}}
+  var sx=0,sy=0,px=0,py=0,down=false,pid=null;
+  stage.addEventListener("pointerdown",function(e){if(e.target.closest(".ctl"))return;down=true;moved=false;sx=px=e.clientX;sy=py=e.clientY;pid=e.pointerId});
+  stage.addEventListener("pointermove",function(e){
+    if(!down)return;
+    if(!dragging&&(Math.abs(e.clientX-sx)>6||Math.abs(e.clientY-sy)>6)){dragging=true;moved=true;stage.classList.add("drag");try{stage.setPointerCapture(pid)}catch(_){}}
+    if(dragging){var dx=e.clientX-px,dy=e.clientY-py;yaw+=dx*.006;pit=Math.max(-1.2,Math.min(1.2,pit+dy*.006));vy=dx*.006;vp=e.pointerType==="touch"?0:dy*.006;px=e.clientX;py=e.clientY;kick()}
+  });
+  function up(){down=false;if(dragging){dragging=false;stage.classList.remove("drag");setTimeout(function(){moved=false},60);kick()}}
+  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+  stage.addEventListener("mouseenter",function(){hover=true});stage.addEventListener("mouseleave",function(){hover=false;kick()});
+  stage.addEventListener("focusin",function(){hover=true});stage.addEventListener("focusout",function(){hover=false;kick()});
+  function nudge(d){vy=d;kick()}
+  document.getElementById("bl").onclick=function(){nudge(-.06)};
+  document.getElementById("br").onclick=function(){nudge(.06)};
+  document.getElementById("bm").onclick=function(){zoom=Math.max(.6,zoom-.15);draw();kick()};
+  document.getElementById("bp").onclick=function(){zoom=Math.min(1.5,zoom+.15);draw();kick()};
+  if("IntersectionObserver" in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)kick()},{threshold:0}).observe(stage);
+  if("ResizeObserver" in window)new ResizeObserver(function(){size()}).observe(stage);else window.addEventListener("resize",size);
+  size();kick();
+
+  /* panel */
+  var cur=null,md=document.getElementById("modal"),from=null,mx=document.getElementById("mx");
+  function openM(key,src){
+    var p=P[key];cur=key;from=src;
+    var mi=document.getElementById("mi");mi.src=A+p.i;mi.alt=p.n;
+    document.getElementById("mt").textContent=p.n;document.getElementById("mk").textContent=p.k;document.getElementById("md").textContent=p.d;
+    var ms=document.getElementById("ms");ms.innerHTML="";ms.className="shots"+(p.s.length<2?" one":"");
+    p.s.forEach(function(f,ix){var d=document.createElement("div"),im=document.createElement("img");im.src=A+f;im.alt=p.n+" screenshot "+(ix+1);im.width=300;im.height=230;d.appendChild(im);ms.appendChild(d)});
+    var mb=document.getElementById("mb");mb.innerHTML="";
+    p.b.forEach(function(t){var s=document.createElement("span");s.className="badge";s.textContent=t;mb.appendChild(s)});
+    document.getElementById("ml2").href=p.u;
+    md.classList.add("on");modalOn=true;md.scrollTop=0;mx.focus();
+  }
+  function closeM(){if(!modalOn)return;md.classList.remove("on");modalOn=false;if(from&&document.body.contains(from))from.focus();kick()}
+  mx.onclick=closeM;
+  md.addEventListener("click",function(e){if(e.target===md||e.target.classList.contains("mbox"))closeM()});
+  document.getElementById("mpj").onclick=function(){var sv=cur&&P[cur].sv;from=null;closeM();var s=document.getElementById("f-service");if(sv&&s)s.value=sv;document.getElementById("contact").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(function(){try{document.getElementById("f-name").focus({preventScroll:true})}catch(_){}},reduce?0:600)};
+  document.addEventListener("keydown",function(e){
+    if(!modalOn)return;
+    if(e.key==="Escape"){closeM();return}
+    if(e.key==="Tab"){
+      var f=[].slice.call(md.querySelectorAll("button,a[href]")).filter(function(x){return x.offsetParent!==null});
+      if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+      else if(!md.contains(document.activeElement)){e.preventDefault();a.focus()}
+    }
+  });
+
+  /* contact */
+  var TO="sales@syntheticm2m.com",note=document.getElementById("note");
+  function selectText(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  document.getElementById("cpe").onclick=function(){
+    var el=document.getElementById("addr");
+    function fb(){try{selectText(el)}catch(_){}note.textContent="Copy is blocked here. The address is selected: press Ctrl+C (or Cmd+C)."}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(function(){note.textContent="Email address copied."},fb)}else fb()}catch(_){fb()}
+  };
+  var form=document.getElementById("cf"),T0=Date.now(),sending=false,ferr=document.getElementById("ferr"),btn=document.getElementById("fsend");
+  var F={name:document.getElementById("f-name"),email:document.getElementById("f-email"),service:document.getElementById("f-service"),message:document.getElementById("f-message")};
+  var MSG={name:"Please enter your name.",email:"Please enter a valid email address.",service:"Please choose what you need.",message:"Please tell us a little about the project."};
+  function setErr(k,on){var e=document.getElementById("e-"+k);e.textContent=on?MSG[k]:"";F[k].setAttribute("aria-invalid",on?"true":"false");F[k].classList.toggle("bad",!!on)}
+  function bad(k){var v=F[k].value.trim();if(k==="email")return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);return !v}
+  Object.keys(F).forEach(function(k){var h=function(){if(F[k].classList.contains("bad"))setErr(k,bad(k))};F[k].addEventListener("input",h);F[k].addEventListener("change",h)});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();if(sending)return;ferr.textContent="";
+    var first=null;Object.keys(F).forEach(function(k){var b=bad(k);setErr(k,b);if(b&&!first)first=F[k]});
+    if(first){first.focus();return}
+    sending=true;btn.disabled=true;btn.textContent="Sending...";
+    var payload={name:F.name.value.trim(),email:F.email.value.trim(),company:document.getElementById("f-company").value.trim(),service:F.service.value,message:F.message.value.trim(),website:document.getElementById("f-website").value,t:Date.now()-T0};
+    var ctl=("AbortController" in window)?new AbortController():null,done=false;
+    var timer=setTimeout(function(){if(ctl)ctl.abort();fail()},12000);
+    function fail(txt){if(done)return;done=true;clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent="Send message";ferr.textContent=txt||"Something went wrong. Please email sales@syntheticm2m.com."}
+    function ok(){if(done)return;done=true;clearTimeout(timer);var w=document.getElementById("formwrap");w.innerHTML='<div class="thanks" role="status" tabindex="-1"><h3>Thanks, we got your message.</h3><p>Our team will reply by email.</p></div>';try{w.firstChild.focus()}catch(_){}}
+    fetch("https://forms.syntheticm2m.com/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {r:r,j:j}})})
+      .then(function(x){var j=x.j||{};if(j.ok===true)ok();else{var m=j.error||j.message;fail(typeof m==="string"?m.slice(0,300):"")}})
+      .catch(function(){fail()});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Federal disaster-relief dollars, tracked county by county as they're obligated.">
+<link rel="canonical" href="https://syntheticm2m.com/disaster-feed/">
+<link rel="icon" href="https://syntheticm2m.com/favicon.ico">
+<title>Disaster-Recovery Money Feed | Synthetic M2M</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Disaster-Recovery Money Feed | Synthetic M2M">
+<meta property="og:description" content="Federal disaster-relief dollars, tracked county by county as they're obligated.">
+<meta property="og:image" content="https://syntheticm2m.com/media/m2m-film-30-poster.jpg">
+<meta property="og:url" content="https://syntheticm2m.com/disaster-feed/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Disaster-Recovery Money Feed | Synthetic M2M">
+<meta name="twitter:description" content="Federal disaster-relief dollars, tracked county by county as they're obligated.">
+<meta name="twitter:image" content="https://syntheticm2m.com/media/m2m-film-30-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --t-bg0:#0b0e13;--t-bg1:#11151d;--t-bg2:#151b26;--t-line:#1c2330;--t-line2:#273246;
+  --t-ink:#dfe5ee;--t-sub:#8b95a7;--t-mut:#677183;--t-acc:#58a6ff;--t-green:#3fb950;--t-red:#f85149;--t-amber:#d29922;
+  --font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-num:'IBM Plex Mono',ui-monospace,monospace;
+  --banner-h:0px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--t-bg0);color:var(--t-ink);font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;
+}
+a{color:var(--t-acc)}
+::selection{background:#274362;color:#fff}
+
+/* ---------- sticky preview banner ---------- */
+.preview-banner{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(90deg,#7c6cff,#4dd6c1);
+  color:#fff;font-family:var(--font-ui);font-weight:600;font-size:13px;
+  padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:6px 18px;text-align:center;line-height:1.4;
+}
+.preview-banner a{color:#fff;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
+.preview-banner .sep{opacity:.55;display:inline-block}
+@media (max-width:600px){.preview-banner{font-size:12px;padding:9px 10px}}
+
+/* ---------- layout shell ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+header.hdr{padding:36px 0 20px;border-bottom:1px solid var(--t-line)}
+header.hdr h1{font-size:26px;margin:0 0 8px;letter-spacing:-.01em;font-weight:700}
+header.hdr .tag{color:var(--t-sub);font-size:15px;margin:0 0 14px;max-width:640px;line-height:1.5}
+header.hdr .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--font-num);font-size:12px;color:var(--t-mut)}
+header.hdr .meta b{color:var(--t-sub);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--t-bg2);border:1px solid var(--t-line2);
+  border-radius:4px;padding:3px 8px;font-family:var(--font-num);font-size:11px;color:var(--t-sub)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--t-green);display:inline-block;
+  box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.55)}70%{box-shadow:0 0 0 6px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+
+section{padding:34px 0;border-bottom:1px solid var(--t-line)}
+section:last-of-type{border-bottom:none}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-h h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--t-sub);margin:0;font-weight:600}
+.section-h .note{font-family:var(--font-num);font-size:11px;color:var(--t-mut)}
+
+/* ---------- explainer ---------- */
+.explainer-card{background:var(--t-bg1);border:1px solid var(--t-line);border-radius:4px;padding:14px 8px 6px;overflow:hidden}
+.explainer-card svg{width:100%;height:auto;display:block}
+.explainer-caps{display:flex;justify-content:space-between;gap:8px;padding:10px 18px 4px;font-family:var(--font-num);
+  font-size:11px;color:var(--t-mut);flex-wrap:wrap}
+.explainer-caps span{flex:1;min-width:120px;text-align:center}
+.explainer-caps b{color:var(--t-sub);display:block;font-size:11.5px;margin-bottom:2px}
+
+/* ---------- KPI row ---------- */
+.kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:720px){.kpirow{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--t-bg1);border:1px solid var(--t-line);border-radius:4px;padding:16px 16px 14px}
+.kpi .v{font-family:var(--font-num);font-size:26px;font-weight:700;color:var(--t-ink);letter-spacing:-.02em}
+.kpi .l{font-size:11px;color:var(--t-sub);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.kpi.acc .v{color:var(--t-acc)}
+.kpi.green .v{color:var(--t-green)}
+.kpi.amber .v{color:var(--t-amber)}
+
+/* ---------- bar charts ---------- */
+.barlist{display:flex;flex-direction:column;gap:9px}
+.barrow{display:grid;grid-template-columns:108px 1fr 96px;align-items:center;gap:10px;cursor:pointer;
+  padding:4px 6px;border-radius:4px;border:1px solid transparent}
+.barrow:hover{background:var(--t-bg2);border-color:var(--t-line2)}
+.barrow.active{background:var(--t-bg2);border-color:var(--t-acc)}
+.barrow .lab{font-size:12.5px;color:var(--t-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barrow .track{background:var(--t-bg2);border:1px solid var(--t-line);border-radius:3px;height:20px;position:relative;overflow:hidden}
+.barrow .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px 0 0 3px;
+  background:linear-gradient(90deg,#2c66a0,var(--t-acc));transition:width 1.1s cubic-bezier(.16,.8,.3,1)}
+.barrow .fill.cat{background:linear-gradient(90deg,#1f7a3d,var(--t-green))}
+.barrow .val{font-family:var(--font-num);font-size:12px;color:var(--t-ink);text-align:right;white-space:nowrap}
+.clear-chip{display:none;align-items:center;gap:6px;background:var(--t-bg2);border:1px solid var(--t-acc);
+  color:var(--t-acc);font-family:var(--font-num);font-size:11.5px;padding:5px 10px;border-radius:4px;cursor:pointer;margin-bottom:12px}
+.clear-chip.show{display:inline-flex}
+.clear-chip:hover{background:#1a2942}
+
+/* ---------- explorer table ---------- */
+.explorer-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.explorer-tools .note{font-family:var(--font-num);font-size:11.5px;color:var(--t-mut)}
+.sortbtns{display:flex;gap:6px}
+.sortbtns button{background:var(--t-bg1);border:1px solid var(--t-line2);color:var(--t-sub);font-family:var(--font-num);
+  font-size:11px;padding:5px 10px;border-radius:4px;cursor:pointer}
+.sortbtns button.active{color:var(--t-acc);border-color:var(--t-acc)}
+.tablewrap{border:1px solid var(--t-line);border-radius:4px;overflow:auto;max-height:560px;background:var(--t-bg1)}
+table.proj{width:100%;border-collapse:collapse;min-width:680px}
+table.proj thead th{position:sticky;top:0;background:var(--t-bg2);text-align:left;font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--t-mut);padding:9px 12px;border-bottom:1px solid var(--t-line2);z-index:1}
+table.proj td{padding:9px 12px;border-bottom:1px solid var(--t-line);font-size:12.5px;vertical-align:top}
+table.proj tr.rowin{animation:rowin .35s ease both}
+@keyframes rowin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+table.proj td.ttl{color:var(--t-ink);max-width:320px}
+table.proj td.ttl .sub{color:var(--t-mut);font-size:11px;margin-top:2px}
+table.proj td.num{font-family:var(--font-num);text-align:right;color:var(--t-green);white-space:nowrap}
+table.proj td.cat{color:var(--t-sub);white-space:nowrap;font-size:11.5px}
+table.proj tr:hover{background:var(--t-bg2)}
+table.proj a.dl{color:var(--t-mut);text-decoration:none;font-family:var(--font-num);font-size:11px}
+
+/* ---------- how to read ---------- */
+.howto{color:var(--t-sub);font-size:12.5px;line-height:1.7;max-width:720px}
+.howto b{color:var(--t-ink)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">
+  <span>⚙️ Working preview: Disaster-Recovery Money Feed is built but not launched yet.</span>
+  <span class="sep">·</span>
+  <a href="https://syntheticm2m.com/">← Back to Synthetic M2M</a>
+  <span class="sep">·</span>
+  <a href="mailto:sales@syntheticm2m.com?subject=Disaster-Recovery%20Money%20Feed">Ask about early access</a>
+</div>
+
+<div class="wrap">
+  <header class="hdr">
+    <h1>Disaster-Recovery Money Feed</h1>
+    <p class="tag">Tracks federal disaster-relief dollars as they're obligated, county by county, so recovery contractors can see where rebuild work is funded before the RFPs show up.</p>
+    <div class="meta">
+      <span class="badge"><span class="dot-live"></span>LIVE FEED</span>
+      <span>Generated <b id="genAt">–</b></span>
+      <span>Window <b>last 120 days</b></span>
+      <span>Min. project size <b>$100K</b></span>
+    </div>
+  </header>
+
+  <section id="explainer-section">
+    <div class="section-h"><h2>How it works</h2></div>
+    <div class="explainer-card">
+      <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: federal disaster declarations and obligation records flow in, get grouped by county and category, and out come funded rebuild opportunities.">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+          </radialGradient>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3b475c"/>
+          </marker>
+        </defs>
+
+        <!-- column labels -->
+        <text x="90" y="24" fill="#8b95a7" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">SOURCES</text>
+        <text x="450" y="24" fill="#8b95a7" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">GROUPED</text>
+        <text x="800" y="24" fill="#8b95a7" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">OUTPUT</text>
+
+        <!-- source nodes -->
+        <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#8b95a7">
+          <rect x="20" y="46" width="140" height="30" rx="4" fill="#151b26" stroke="#273246"/>
+          <text x="90" y="65" text-anchor="middle" fill="#dfe5ee">Disaster declarations</text>
+
+          <rect x="20" y="100" width="140" height="30" rx="4" fill="#151b26" stroke="#273246"/>
+          <text x="90" y="119" text-anchor="middle" fill="#dfe5ee">Obligation records</text>
+
+          <rect x="20" y="154" width="140" height="30" rx="4" fill="#151b26" stroke="#273246"/>
+          <text x="90" y="173" text-anchor="middle" fill="#dfe5ee">Project worksheets</text>
+
+          <rect x="20" y="208" width="140" height="30" rx="4" fill="#151b26" stroke="#273246"/>
+          <text x="90" y="227" text-anchor="middle" fill="#dfe5ee">Category codes</text>
+        </g>
+
+        <!-- paths from sources to core -->
+        <path id="path1" d="M160,61 C 300,61 340,130 420,130" fill="none" stroke="#273246" stroke-width="1.5"/>
+        <path id="path2" d="M160,115 C 280,115 340,128 420,130" fill="none" stroke="#273246" stroke-width="1.5"/>
+        <path id="path3" d="M160,169 C 280,169 340,132 420,130" fill="none" stroke="#273246" stroke-width="1.5"/>
+        <path id="path4" d="M160,223 C 300,223 340,134 420,130" fill="none" stroke="#273246" stroke-width="1.5"/>
+
+        <!-- pulsing core -->
+        <circle cx="450" cy="130" r="46" fill="url(#coreGlow)"/>
+        <circle cx="450" cy="130" r="30" fill="#151b26" stroke="#58a6ff" stroke-width="1.5">
+          <animate attributeName="r" values="28;32;28" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="450" y="127" text-anchor="middle" fill="#dfe5ee" font-family="IBM Plex Mono, monospace" font-size="10.5">County ×</text>
+        <text x="450" y="140" text-anchor="middle" fill="#dfe5ee" font-family="IBM Plex Mono, monospace" font-size="10.5">Category</text>
+
+        <!-- paths from core to outputs -->
+        <path id="path5" d="M480,120 C 580,90 680,70 780,64" fill="none" stroke="#273246" stroke-width="1.5"/>
+        <path id="path6" d="M480,130 C 600,130 680,130 780,130" fill="none" stroke="#273246" stroke-width="1.5"/>
+        <path id="path7" d="M480,140 C 580,170 680,190 780,196" fill="none" stroke="#273246" stroke-width="1.5"/>
+
+        <!-- output nodes -->
+        <g font-family="IBM Plex Sans, sans-serif" font-size="10.5">
+          <rect x="740" y="49" width="150" height="30" rx="4" fill="#132a1c" stroke="#215c33"/>
+          <text x="815" y="68" text-anchor="middle" fill="#3fb950">Funded rebuild leads</text>
+
+          <rect x="740" y="115" width="150" height="30" rx="4" fill="#132a1c" stroke="#215c33"/>
+          <text x="815" y="134" text-anchor="middle" fill="#3fb950">County $ rankings</text>
+
+          <rect x="740" y="181" width="150" height="30" rx="4" fill="#132a1c" stroke="#215c33"/>
+          <text x="815" y="200" text-anchor="middle" fill="#3fb950">Category breakdowns</text>
+        </g>
+
+        <!-- moving dots along paths -->
+        <circle r="3.2" fill="#58a6ff"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#path1"/></animateMotion></circle>
+        <circle r="3.2" fill="#58a6ff"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.5s"><mpath href="#path2"/></animateMotion></circle>
+        <circle r="3.2" fill="#58a6ff"><animateMotion dur="3.0s" repeatCount="indefinite" begin="1s"><mpath href="#path3"/></animateMotion></circle>
+        <circle r="3.2" fill="#58a6ff"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.4s"><mpath href="#path4"/></animateMotion></circle>
+
+        <circle r="3.2" fill="#3fb950"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0.3s"><mpath href="#path5"/></animateMotion></circle>
+        <circle r="3.2" fill="#3fb950"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.8s"><mpath href="#path6"/></animateMotion></circle>
+        <circle r="3.2" fill="#3fb950"><animateMotion dur="3.0s" repeatCount="indefinite" begin="1.2s"><mpath href="#path7"/></animateMotion></circle>
+      </svg>
+      <div class="explainer-caps">
+        <span><b>Federal obligations</b>flow in from every open disaster declaration</span>
+        <span><b>Grouped by county &amp; category</b>rolled up automatically, no manual tagging</span>
+        <span><b>Where the work is</b>ranked, filterable rebuild opportunities</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="kpi-section">
+    <div class="section-h"><h2>Snapshot: last 120 days</h2></div>
+    <div class="kpirow">
+      <div class="kpi acc"><div class="v" id="kpiFed">$0</div><div class="l">Federal obligated</div></div>
+      <div class="kpi"><div class="v" id="kpiProj">0</div><div class="l">Projects funded</div></div>
+      <div class="kpi green"><div class="v" id="kpiStates">0</div><div class="l">States active</div></div>
+      <div class="kpi amber"><div class="v" id="kpiWindow">120</div><div class="l">Day window</div></div>
+    </div>
+  </section>
+
+  <section id="states-section">
+    <div class="section-h">
+      <h2>Where the money landed</h2>
+      <span class="note">Top states by federal $ · click a bar to filter</span>
+    </div>
+    <div class="clear-chip" id="clearState">✕ Clear state filter: <span id="clearStateName"></span></div>
+    <div class="barlist" id="stateBars"></div>
+  </section>
+
+  <section id="cat-section">
+    <div class="section-h">
+      <h2>What work is funded</h2>
+      <span class="note">By FEMA category · click a bar to filter</span>
+    </div>
+    <div class="clear-chip" id="clearCat">✕ Clear category filter: <span id="clearCatName"></span></div>
+    <div class="barlist" id="catBars"></div>
+  </section>
+
+  <section id="explorer-section">
+    <div class="section-h"><h2>Project explorer</h2></div>
+    <div class="explorer-tools">
+      <span class="note" id="explorerCount">showing 0 of 0</span>
+      <div class="sortbtns">
+        <button id="sortDesc" class="active">$ high → low</button>
+        <button id="sortAsc">$ low → high</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="proj">
+        <thead><tr><th>Project</th><th>County / state</th><th>Incident</th><th>Category</th><th style="text-align:right">Federal $</th></tr></thead>
+        <tbody id="projBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="howto-section">
+    <div class="section-h"><h2>How to read this</h2></div>
+    <p class="howto">
+      Every row is a real FEMA public-assistance project worksheet obligated in the last 120 days. <b>federal $</b> is the amount FEMA has committed, not spent yet. Bars above are dollar totals, not project counts; a handful of huge utility rebuilds can outweigh dozens of small ones. Click any state or category bar to filter the table below it.
+    </p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var PROJECTS = [{"t":"Countywide Roads","c":"Lee County","s":"FL","i":"Hurricane","cat":"Roads & Bridges","f":897366.86,"d":"2026-07-20"},{"t":"Electric Power Distribution System Restoration","c":"Colquitt County","s":"GA","i":"Hurricane","cat":"Emergency Protective Measures","f":38189200.75,"d":"2026-07-20"},{"t":"Wheeler County - Debris Removal Countywide","c":"Wheeler County","s":"GA","i":"Hurricane","cat":"Debris Removal","f":14040371.18,"d":"2026-07-20"},{"t":"MAAA200 Puerto Rico Aqueduct and Sewer Authority (PRASA) Island Wide FAASt Project","c":"Statewide","s":"PR","i":"Hurricane","cat":"Public Utilities","f":1428127229.43,"d":"2026-07-20"},{"t":"ROW Debris 100% Cost Share Period","c":"Okeechobee County","s":"FL","i":"Hurricane","cat":"Debris Removal","f":4099925.66,"d":"2026-07-20"},{"t":"Debris Removal - thru 12/07/22 - 100%","c":"Hardee County","s":"FL","i":"Hurricane","cat":"Debris Removal","f":5385701.75,"d":"2026-07-20"},{"t":"FAASt Rehabilitation of Toa Vaca Dam, Villalba P.R.","c":"Statewide","s":"PR","i":"Hurricane","cat":"Public Utilities","f":7925523.82,"d":"2026-07-20"},{"t":"DFS Statewide Emergency Protective Measures","c":"Statewide","s":"FL","i":"Hurricane","cat":"Emergency Protective Measures","f":100644.11,"d":"2026-07-20"},{"t":"Upper Boyer Levee Damages","c":"Harrison County","s":"IA","i":"Severe Storm(s)","cat":"Water Control Facilities","f":1399456.82,"d":"2026-07-20"},{"t":"County Wide Debris","c":"Hyde County","s":"NC","i":"Hurricane","cat":"Debris Removal","f":3319602.17,"d":"2026-07-20"},{"t":"ULO 2/2 -SPA - Debris Removal Contracts - 100% Cost Share","c":"Yabucoa","s":"PR","i":"Hurricane","cat":"Debris Removal","f":1982276.37,"d":"2026-07-20"},{"t":"ULO-2/2_139E1 Debris Alternative Procedures PAAP","c":"Jayuya","s":"PR","i":"Hurricane","cat":"Debris Removal","f":4897563.09,"d":"2026-07-20"},{"t":"City Wide Debris Removal","c":"Sumner County","s":"TN","i":"Winter Storm","cat":"Debris Removal","f":564889.05,"d":"2026-07-20"},{"t":"FAASt [Pole and Conductor Repair - Arecibo Group 3 ¿ Phase 2] / Former project 757945 (Distribution)","c":"Statewide","s":"PR","i":"Hurricane","cat":"Public Utilities","f":2379370.36,"d":"2026-07-20"},{"t":"MEPA078 Puerto Rico Electrical Power Authority Island Wide FAASt Project","c":"Statewide","s":"PR","i":"Hurricane","cat":"Public Utilities","f":2441778100.75,"d":"2026-07-20"},{"t":"XMDOE61 - GM70201 - Lew Muckle Elementary School - CAT B (10)","c":"Statewide","s":"VI","i":"Hurricane","cat":"Emergency Protective Measures","f":1001087.43,"d":"2026-07-20"},{"t":"Lynchburg Pittsylvania Roadway, Pipes and Shoulder Damages 1","c":"Statewide","s":"VA","i":"Hurricane","cat":"Roads & Bridges","f":174294.11,"d":"2026-07-20"},{"t":"CLOSEOUT- Fund Sharing Project (Receiver) - MORO299-ORO-FEMA-10008-NEIGHBORHOOD SPORT COMPLEX","c":"Orocovis","s":"PR","i":"Hurricane","cat":"Parks, Recreation & Other","f":594350.21,"d":"2026-07-20"},{"t":"Closeout Fund Sharing (Receiver) - MNAR 75 - Vado Los Lopez","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":3057736.15,"d":"2026-07-20"},{"t":"Prentiss County Contract WC Debris Removal 3/01 Thru 3/15/2026","c":"Prentiss County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":4017732.9,"d":"2026-07-20"},{"t":"Draw 1 Thru - 4.30.2020","c":"Kent County","s":"MI","i":"Biological","cat":"Emergency Protective Measures","f":645798.94,"d":"2026-07-18"},{"t":"FEMA Draw 3 thru 8.31.20","c":"Kent County","s":"MI","i":"Biological","cat":"Emergency Protective Measures","f":106479.03,"d":"2026-07-18"},{"t":"Mora County Culverts Damages","c":"Mora County","s":"NM","i":"Wildfire","cat":"Roads & Bridges","f":15789848.79,"d":"2026-07-18"},{"t":"PP3 Generator Usage","c":"Statewide","s":"MP","i":"Typhoon","cat":"Emergency Protective Measures","f":333439.25,"d":"2026-07-18"},{"t":"Lighthouse Pier","c":"Harrison County","s":"MS","i":"Tropical Storm","cat":"Parks, Recreation & Other","f":763698.26,"d":"2026-07-17"},{"t":"Pass Christian East Harbor Damages Standard","c":"Harrison County","s":"MS","i":"Tropical Storm","cat":"Parks, Recreation & Other","f":359135.78,"d":"2026-07-17"},{"t":"HC - Bridge - Lawson Lane","c":"Humphreys County","s":"TN","i":"Severe Storm(s)","cat":"Roads & Bridges","f":533252.38,"d":"2026-07-17"},{"t":"HC - Bridge - Brown Mill Rd.","c":"Humphreys County","s":"TN","i":"Severe Storm(s)","cat":"Roads & Bridges","f":848239.65,"d":"2026-07-17"},{"t":"HC - Bridge - Riding Arena Lane","c":"Humphreys County","s":"TN","i":"Severe Storm(s)","cat":"Roads & Bridges","f":490861.07,"d":"2026-07-17"},{"t":"HC - Bridge - Trace Creek Rd.","c":"Humphreys County","s":"TN","i":"Severe Storm(s)","cat":"Roads & Bridges","f":656798.76,"d":"2026-07-17"},{"t":"Pennyrile RECC Electrical Repairs","c":"Christian County","s":"KY","i":"Severe Storm(s)","cat":"Public Utilities","f":5300465.18,"d":"2026-07-17"},{"t":"Hazardous Tree Cutting - Around Powerlines, Cutting Trees, Emergency Repair of Powerlines","c":"Mora County","s":"NM","i":"Wildfire","cat":"Emergency Protective Measures","f":9397749.3,"d":"2026-07-17"},{"t":"Acequia System Infrastructure","c":"San Miguel County","s":"NM","i":"Wildfire","cat":"Water Control Facilities","f":309150.37,"d":"2026-07-17"},{"t":"Acequia de la Canada - Debris Removal","c":"Statewide","s":"NM","i":"Wildfire","cat":"Emergency Protective Measures","f":6584324.46,"d":"2026-07-17"},{"t":"11.2 Mile Zimovia HWY Debris","c":"Wrangell, City and Borough of","s":"AK","i":"Severe Storm(s)","cat":"Debris Removal","f":478281.06,"d":"2026-07-17"},{"t":"MU Lujan Elementary School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":133641.28,"d":"2026-07-17"},{"t":"J.Q. San Miguel Elementary School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":107822.24,"d":"2026-07-17"},{"t":"Maria A. Ulloa Elementary School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":102692.16,"d":"2026-07-17"},{"t":"Tamuning Elementary School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":150035.56,"d":"2026-07-17"},{"t":"Juan M. Guerrero Elementary School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":119390.03,"d":"2026-07-17"},{"t":"George Washington High School","c":"GU","s":"GU","i":"Typhoon","cat":"Public Buildings & Equipment","f":138133.7,"d":"2026-07-17"},{"t":"Donor CLOSEOUT - MORO378-ORO-FEMA-000-298- culvert / road failure","c":"Orocovis","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":200133.0,"d":"2026-07-17"},{"t":"Improved Reconductoring Utilities (Twin Lakes, Geary, Concho, and Calumet)","c":"Kingfisher County","s":"OK","i":"Winter Storm","cat":"Public Utilities","f":2542739.4,"d":"2026-07-17"},{"t":"City of Lawton Category Z","c":"Comanche County","s":"OK","i":"Severe Storm(s)","cat":"Management Costs","f":124624.67,"d":"2026-07-17"},{"t":"EPM Contract Part 2 - 100% Cost Share - Companion to Project #748207","c":"Maui County","s":"HI","i":"Wildfire","cat":"Emergency Protective Measures","f":1591195.94,"d":"2026-07-17"},{"t":"Jurisdiction-wide Debris Removal","c":"Pennington County","s":"SD","i":"Severe Storm(s)","cat":"Debris Removal","f":347843.48,"d":"2026-07-17"},{"t":"APP CERT-Donated Resources - Christian Aid Ministries","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Emergency Protective Measures","f":385107.46,"d":"2026-07-17"},{"t":"(PW# 1058) ZEDA106 - DAC - FL DEPT. OF AGRICULTURE & CONSUMER SERV","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":143438.44,"d":"2026-07-17"},{"t":"(PW# 1054) ZEHC086 - DAC - HOLMES (COUNTY)","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":140922.38,"d":"2026-07-17"},{"t":"(PW# 1055) ZEFI109 - DAC - FLORIDA INSTITUTE OF HUMAN AND MACHINE","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":100113.75,"d":"2026-07-17"},{"t":"(PW# 1065) ZESB115 - DAC - SANTA ROSA SCHOOL BOARD ADM","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":125529.57,"d":"2026-07-17"},{"t":"(PW# 1061) ZEEU006 - DAC - EMERALD COAST","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":334781.44,"d":"2026-07-17"},{"t":"APP CERT- Lakefront Sitework","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Parks, Recreation & Other","f":455345.78,"d":"2026-07-17"},{"t":"Boardwalks, Docks and Piers","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Parks, Recreation & Other","f":2218977.05,"d":"2026-07-17"},{"t":"District 12- Pike- KY 1056","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":726756.98,"d":"2026-07-17"},{"t":"(PW# 311) ZDHC007 - DAC - HOLMES (COUNTY)","c":"Statewide","s":"FL","i":"Severe Storm(s)","cat":"Direct Administrative Costs","f":699498.75,"d":"2026-07-17"},{"t":"Sharkey Issaquena Community Hospital Management Costs","c":"Sharkey County","s":"MS","i":"Other","cat":"Management Costs","f":329269.11,"d":"2026-07-17"},{"t":"DR4832TN - Johnson County Government - Management Costs","c":"Johnson County","s":"TN","i":"Tropical Storm","cat":"Management Costs","f":1156343.23,"d":"2026-07-17"},{"t":"Cat C - Road Group 1","c":"Carter County","s":"TN","i":"Tropical Storm","cat":"Roads & Bridges","f":252445.89,"d":"2026-07-17"},{"t":"Salem Fire Department Building","c":"Walthall County","s":"MS","i":"Severe Storm(s)","cat":"Public Buildings & Equipment","f":189238.86,"d":"2026-07-17"},{"t":"River Road Culvert and Walking Path Repair","c":"Escambia County","s":"FL","i":"Hurricane","cat":"Roads & Bridges","f":1329041.86,"d":"2026-07-17"},{"t":"Project C - COVID Expenses","c":"East Baton Rouge Parish","s":"LA","i":"Biological","cat":"Emergency Protective Measures","f":2807674.32,"d":"2026-07-17"},{"t":"Management Costs","c":"Terrebonne Parish","s":"LA","i":"Hurricane","cat":"Management Costs","f":944885.1,"d":"2026-07-17"},{"t":"DR4817 - LA EOC- Emergency Protective Measures","c":"Terrebonne Parish","s":"LA","i":"Hurricane","cat":"Emergency Protective Measures","f":689189.8,"d":"2026-07-17"},{"t":"Morgan City Electric power line and pole temp repairs","c":"St. Mary Parish","s":"LA","i":"Hurricane","cat":"Emergency Protective Measures","f":912804.96,"d":"2026-07-17"},{"t":"Morgan City Street signs","c":"St. Mary Parish","s":"LA","i":"Hurricane","cat":"Roads & Bridges","f":107096.63,"d":"2026-07-17"},{"t":"Sewer Lift Stations - EPM - Citywide","c":"St. Mary Parish","s":"LA","i":"Hurricane","cat":"Emergency Protective Measures","f":202872.04,"d":"2026-07-17"},{"t":"On System Calhoun (10/10/18-11/24/18) 100%","c":"Statewide","s":"FL","i":"Hurricane","cat":"Debris Removal","f":4351571.01,"d":"2026-07-17"},{"t":"On System Gadsden (11/25/18-7/11/19)","c":"Statewide","s":"FL","i":"Hurricane","cat":"Debris Removal","f":23409062.74,"d":"2026-07-17"},{"t":"Riverside Baptist Church of Lake Charles - Contents","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Public Buildings & Equipment","f":150535.89,"d":"2026-07-17"},{"t":"Maintenance-Metal Equipment Cover","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Public Buildings & Equipment","f":403834.5,"d":"2026-07-17"},{"t":"Cat B- PPD- Demolitions","c":"Calcasieu Parish","s":"LA","i":"Hurricane","cat":"Emergency Protective Measures","f":552131.1,"d":"2026-07-17"},{"t":"OPER90 Ouachita Debris Removal Parish-Wide","c":"Ouachita Parish","s":"LA","i":"Hurricane","cat":"Debris Removal","f":703886.32,"d":"2026-07-17"},{"t":"(PW# 487) LOVEL05 - Mariana Butte Golf Course","c":"Larimer County","s":"CO","i":"Flood","cat":"Parks, Recreation & Other","f":384798.04,"d":"2026-07-17"},{"t":"2026 fREEZE","c":"Statewide","s":"LA","i":"Winter Storm","cat":"Emergency Protective Measures","f":241231.11,"d":"2026-07-17"},{"t":"Improved -MNAR 80 - Los Martinez Municipal Road","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":585701.65,"d":"2026-07-17"},{"t":"Fund Sharing (Donor) MNAR014- Camino Los Ramos","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":381740.81,"d":"2026-07-17"},{"t":"Pilot Rock Fire","c":"Statewide","s":"OR","i":"Wildfire","cat":"Emergency Protective Measures","f":263904.75,"d":"2026-07-17"},{"t":"Grant County Fires","c":"Statewide","s":"OR","i":"Wildfire","cat":"Emergency Protective Measures","f":175793.42,"d":"2026-07-17"},{"t":"Wheeler County Fires","c":"Statewide","s":"OR","i":"Wildfire","cat":"Emergency Protective Measures","f":382941.24,"d":"2026-07-17"},{"t":"Donor-MNAR041-El Centro Municipal Road","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":184651.22,"d":"2026-07-17"},{"t":"CLOSEOUT - DONOR - MNAR100-Camino Municipal Las Cumbres","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":377060.4,"d":"2026-07-17"},{"t":"MNAR031-Toño Gonzalez# 2  Municipal Road","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":155124.0,"d":"2026-07-17"},{"t":"[Donor] MNAR053-Camino Cayito Rios","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":169772.75,"d":"2026-07-17"},{"t":"Cross Generating Station","c":"Berkeley County","s":"SC","i":"Hurricane","cat":"Public Utilities","f":598665.81,"d":"2026-07-17"},{"t":"DOT018 - Bridge - Greenwood Co - Townsend Road (S-230) over unnamed creek","c":"Statewide","s":"SC","i":"Hurricane","cat":"Roads & Bridges","f":146226.19,"d":"2026-07-17"},{"t":"Culvert Damages on Country Creek Drive","c":"Pickens County","s":"SC","i":"Hurricane","cat":"Roads & Bridges","f":171270.54,"d":"2026-07-17"},{"t":"Multiple Parks Damages","c":"Greenville County","s":"SC","i":"Hurricane","cat":"Parks, Recreation & Other","f":698941.17,"d":"2026-07-17"},{"t":"MNAR052-Camino Municipal El Banco","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":741982.41,"d":"2026-07-17"},{"t":"Electric Power System","c":"Laurens County","s":"SC","i":"Hurricane","cat":"Public Utilities","f":2809596.94,"d":"2026-07-17"},{"t":"Fund Sharing (Donor) - Camino Sector Mulitas","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":353574.36,"d":"2026-07-17"},{"t":"Debris Removal","c":"Presque Isle County","s":"MI","i":"Winter Storm","cat":"Debris Removal","f":14786647.33,"d":"2026-07-17"},{"t":"Closeout Fund Sharing (Receiver) Improved-SOW/HMP MNAR101- Camino Municipal Los Cruces","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":445001.93,"d":"2026-07-17"},{"t":"DONOR - MNAR 87 - La Sabana Box Culvert","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":217523.8,"d":"2026-07-17"},{"t":"DOC Operations 11","c":"Statewide","s":"ND","i":"Biological","cat":"Emergency Protective Measures","f":4298740.27,"d":"2026-07-17"},{"t":"DOC Operations 9","c":"Statewide","s":"ND","i":"Biological","cat":"Emergency Protective Measures","f":5093224.49,"d":"2026-07-17"},{"t":"MPPA048 Rafael Hernandez International Airport (BQN) - Aguadilla II (Receiver)","c":"Statewide","s":"PR","i":"Hurricane","cat":"Parks, Recreation & Other","f":13078122.6,"d":"2026-07-17"},{"t":"MPPA030 - Panamerican #1 and #2 (Donor)","c":"Statewide","s":"PR","i":"Hurricane","cat":"Parks, Recreation & Other","f":9682923.86,"d":"2026-07-17"},{"t":"Donor/Fund Sharing Improved Project MCOA155-Coamo Streets Bo. Rio Jueyes La Pica, Camino escuela, Bo. Sabana Hoyos Callejon Moreno, Tioti","c":"Coamo","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":998771.91,"d":"2026-07-17"},{"t":"Donor/Fund Sharing Improved Project MCOA089-Coamo Baseball Field (Rio Jueyes Sector)","c":"Coamo","s":"PR","i":"Hurricane","cat":"Parks, Recreation & Other","f":363305.16,"d":"2026-07-17"},{"t":"Recipient/Fund Sharing Improved Project - MCOA044 - Coamo Streets Road 150 (Santa Catalina) Km 13.9, Guasimita, Km 14.3, Cilantro & Quebrada","c":"Coamo","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":542545.03,"d":"2026-07-17"},{"t":"[A&E] MTBM007 Levittown Lake Outfalls","c":"Toa Baja","s":"PR","i":"Hurricane","cat":"Water Control Facilities","f":1850241.6,"d":"2026-07-17"},{"t":"001 Building & Equipment","c":"San Juan","s":"PR","i":"Hurricane","cat":"Public Buildings & Equipment","f":1009487.1,"d":"2026-07-17"},{"t":"Rio Humacao Canal - ARAM","c":"Statewide","s":"PR","i":"Hurricane","cat":"Water Control Facilities","f":125839.78,"d":"2026-07-17"},{"t":"(No ORD) B4-A&E-MBAM089-PR 771 Km 6.7 Camino David Berrios Area de Puente y Peatonal","c":"Barranquitas","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":841485.1,"d":"2026-07-17"},{"t":"B4-A&E MARE088- PANCHO PADILLA BASKETBALL COURT","c":"Arecibo","s":"PR","i":"Hurricane","cat":"Parks, Recreation & Other","f":16499487.31,"d":"2026-07-17"},{"t":"City of New Albany - Contract WC Debris Removal 03-22 thru 04-08-26","c":"Union County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":569611.59,"d":"2026-07-17"},{"t":"Leflore Contract WC Debris Removal 03-22-26 thru 04-04-26","c":"Leflore County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":746632.12,"d":"2026-07-17"},{"t":"Tupelo Debris Removal","c":"Lee County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":249601.05,"d":"2026-07-17"},{"t":"Water Valley- Contract WC Debris Removal 3/22/26 thru 4/25/26","c":"Yalobusha County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":296001.87,"d":"2026-07-17"},{"t":"Yalobusha County - Contract WC Debris Removal 4/21 Thru 4/30/2026","c":"Yalobusha County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":459665.04,"d":"2026-07-17"},{"t":"Debris Cut & Toss (Countywide) (First 30 Days)","c":"Holmes County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":310117.56,"d":"2026-07-17"},{"t":"Electrical Emergency Work","c":"King County","s":"WA","i":"Severe Storm(s)","cat":"Emergency Protective Measures","f":829076.49,"d":"2026-07-17"},{"t":"4899 Batesville Cat A FA 1/24 - 4/1","c":"Panola County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":137369.88,"d":"2026-07-17"},{"t":"DR4899MS- Ole Miss- Contract- Debris Removal thru 3/7/26- Work Completed","c":"Lafayette County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":4508364.0,"d":"2026-07-17"},{"t":"City Wide Debris Removal","c":"Washington County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":292887.38,"d":"2026-07-17"},{"t":"Leflore County - Contract WC Debris Removal 02/20/26 thru 03/07/26","c":"Leflore County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":502121.48,"d":"2026-07-17"},{"t":"Debris Removal","c":"Yazoo County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":508186.17,"d":"2026-07-17"},{"t":"Force Account (FA) Debris Removal 1st  time period","c":"Panola County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":412941.35,"d":"2026-07-17"},{"t":"4899 Panola County Cat A Contract Debris Removal 3rd time period (3/24 thru 4/4/2026)","c":"Panola County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":1317795.34,"d":"2026-07-17"},{"t":"Yalobusha County Contract WC Debris Removal 3/1 Thru 3/31/2026","c":"Yalobusha County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":2321222.92,"d":"2026-07-17"},{"t":"Management Costs","c":"Lane County","s":"OR","i":"Severe Storm(s)","cat":"Management Costs","f":116179.41,"d":"2026-07-17"},{"t":"4899 - Alcorn County - CAT A - Contract Debris Removal Thru 2/28/2026","c":"Alcorn County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":4759816.26,"d":"2026-07-17"},{"t":"Contract WC Debris Removal 02/12 thru 2/28/2026","c":"Tallahatchie County","s":"MS","i":"Winter Storm","cat":"Debris Removal","f":368309.17,"d":"2026-07-17"},{"t":"Cat F electrical utility jurisdiction wide","c":"Benton County","s":"OR","i":"Severe Storm(s)","cat":"Public Utilities","f":1464685.0,"d":"2026-07-17"},{"t":"Several schools repaired in Albany City wide","c":"Linn County","s":"OR","i":"Severe Storm(s)","cat":"Public Buildings & Equipment","f":205886.57,"d":"2026-07-17"},{"t":"4899MS Benton County Emergency Protective Measures: Cut-and-Toss, Deicing, Temporary Road Stabilization, and Emergency Power for Shelters ¿ Benton County","c":"Benton County","s":"MS","i":"Winter Storm","cat":"Emergency Protective Measures","f":395673.93,"d":"2026-07-17"},{"t":"Utilidor Damage","c":"Statewide","s":"AK","i":"Flood","cat":"Public Utilities","f":268943.21,"d":"2026-07-17"},{"t":"Fire Hall Damaged","c":"Yukon Flats REAA","s":"AK","i":"Flood","cat":"Public Buildings & Equipment","f":320710.32,"d":"2026-07-17"},{"t":"Vegetative/Siltation Debris Removal","c":"Yukon Flats REAA","s":"AK","i":"Flood","cat":"Debris Removal","f":282375.0,"d":"2026-07-17"},{"t":"(PW# 1713) NJKD043-Cedar Rapids Log Revetment Wash-Out","c":"King County","s":"WA","i":"Flood","cat":"Water Control Facilities","f":927898.94,"d":"2026-07-17"},{"t":"South Georgia State College - Buildings & Equipment","c":"Coffee County","s":"GA","i":"Hurricane","cat":"Public Buildings & Equipment","f":168985.17,"d":"2026-07-17"},{"t":"Debris Removal- 75 Percent","c":"Columbia County","s":"GA","i":"Hurricane","cat":"Debris Removal","f":14501420.38,"d":"2026-07-17"},{"t":"Laurel County Wide Emergency Activities","c":"Laurel County","s":"KY","i":"Severe Storm(s)","cat":"Emergency Protective Measures","f":299354.82,"d":"2026-07-17"},{"t":"50% Rule Project - Airport Hangar # 18 - Building 600","c":"Laurel County","s":"KY","i":"Severe Storm(s)","cat":"Public Buildings & Equipment","f":399357.75,"d":"2026-07-17"},{"t":"4860 Letcher County Culvert Debris","c":"Letcher County","s":"KY","i":"Other","cat":"Debris Removal","f":329226.01,"d":"2026-07-17"},{"t":"Jenkins Cat - D Project","c":"Letcher County","s":"KY","i":"Other","cat":"Water Control Facilities","f":158817.47,"d":"2026-07-17"},{"t":"Nolin Lake","c":"Franklin County","s":"KY","i":"Other","cat":"Parks, Recreation & Other","f":203415.87,"d":"2026-07-17"},{"t":"City Wide Lift Stations","c":"Perry County","s":"KY","i":"Other","cat":"Public Utilities","f":105299.13,"d":"2026-07-17"},{"t":"Laurel cove road 063 CR-1494 - Site #2 Embankment Failure / Wildcat Trail Road 063 CR-1590 / Hibbits Lane 063 CR-1621 -","c":"Laurel County","s":"KY","i":"Other","cat":"Roads & Bridges","f":143014.46,"d":"2026-07-17"},{"t":"Floyd - KY 3384 MP 1.7 Geotech","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":106021.78,"d":"2026-07-17"},{"t":"Lot 3_Road Group 1","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":128585.33,"d":"2026-07-17"},{"t":"Bass Road Embankment Failure","c":"Letcher County","s":"KY","i":"Other","cat":"Roads & Bridges","f":103592.25,"d":"2026-07-17"},{"t":"Road Work 8 - Whitley County Townwide","c":"Whitley County","s":"KY","i":"Other","cat":"Roads & Bridges","f":143865.48,"d":"2026-07-17"},{"t":"Knox CO WTBC Roads Group 3 4860KY","c":"Knox County","s":"KY","i":"Other","cat":"Roads & Bridges","f":110302.06,"d":"2026-07-17"},{"t":"DR-4860-0%Incomplete work-Bar Creek Mountain Slip road & culvert; Bar Creek Rd Site 2- 3, 9; Lee cemetery Site 1-Dst 2","c":"Clay County","s":"KY","i":"Other","cat":"Roads & Bridges","f":119967.49,"d":"2026-07-17"},{"t":"Lot 2 - Road Group #59","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":113580.93,"d":"2026-07-17"},{"t":"Lot 2_Road Group 50","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":133443.24,"d":"2026-07-17"},{"t":"Harlan - KY 413 MP 1.79 > 21 ft.","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":140591.63,"d":"2026-07-17"},{"t":"Lot 2_Road Group 57","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":162842.42,"d":"2026-07-17"},{"t":"Lot 5_Road Group 5","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":185076.96,"d":"2026-07-17"},{"t":"Leslie - KY 1482 MP 5.76","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":125848.73,"d":"2026-07-17"},{"t":"R&C WC Group 1","c":"Letcher County","s":"KY","i":"Other","cat":"Roads & Bridges","f":116993.25,"d":"2026-07-17"},{"t":"Lot 2_Road Group 43","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":110309.85,"d":"2026-07-17"},{"t":"City Wide Roads","c":"Harlan County","s":"KY","i":"Other","cat":"Roads & Bridges","f":105938.17,"d":"2026-07-17"},{"t":"Harlan - KY 179 MP 1.84 & MP 2.60","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":159233.67,"d":"2026-07-17"},{"t":"Lot 3_Road Group 3","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":163232.01,"d":"2026-07-17"},{"t":"Lot 2_Road Group 11","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":100966.13,"d":"2026-07-17"},{"t":"Letcher - KY 588 MP 4.154 & MP 9.712","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":176966.35,"d":"2026-07-17"},{"t":"Breathitt County wide Estimated Dist. 3 Damages (3)","c":"Breathitt County","s":"KY","i":"Other","cat":"Roads & Bridges","f":165576.27,"d":"2026-07-17"},{"t":"Johnson - KY 825 MP 1.026, MP 4.15 & MP 4.85","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":122484.8,"d":"2026-07-17"},{"t":"Gregory Branch Sites 2 & 2.1 (Work Complete)","c":"Perry County","s":"KY","i":"Other","cat":"Roads & Bridges","f":187826.25,"d":"2026-07-17"},{"t":"Lot 2_Road Group 10","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":121524.51,"d":"2026-07-17"},{"t":"Lot 2_Road Group 7","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":180943.29,"d":"2026-07-17"},{"t":"Perry County-Middle Fork Maces Creek Embankment-015","c":"Perry County","s":"KY","i":"Other","cat":"Roads & Bridges","f":185639.49,"d":"2026-07-17"},{"t":"Muhlenberg County Cat C 0% WTBC","c":"Muhlenberg County","s":"KY","i":"Other","cat":"Roads & Bridges","f":671570.34,"d":"2026-07-17"},{"t":"Management Costs","c":"Statewide","s":"KS","i":"Severe Storms, Straight-line Winds, Tornadoes, and Flooding","cat":"Management Costs","f":496958.52,"d":"2026-07-17"},{"t":"Gurney Lane Bridge (WTBC)","c":"Perry County","s":"KY","i":"Other","cat":"Roads & Bridges","f":987827.25,"d":"2026-07-17"},{"t":"Harlan - KY 1137 MP 1.47, MP 1.57, MP 1.87, MP 1.94 & MP 2.02","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":1044547.98,"d":"2026-07-17"},{"t":"Bell - KY 2014 MP 0.37, MP 2.18 & MP 2.73","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":304475.94,"d":"2026-07-17"},{"t":"Glover Rd Low Water Crossings.","c":"Barren County","s":"KY","i":"Other","cat":"Roads & Bridges","f":491999.9,"d":"2026-07-17"},{"t":"Taylor School Road 063 CR-1027 / Hopkins Cemetery Road 063 CR-1193- Bridge / Herman Kirby Road 063 CR-1436 - Sites 1, 2 & 3","c":"Laurel County","s":"KY","i":"Other","cat":"Roads & Bridges","f":661613.2,"d":"2026-07-17"},{"t":"Breathitt County wide Estimated Dist 4 Damages","c":"Breathitt County","s":"KY","i":"Other","cat":"Roads & Bridges","f":341744.73,"d":"2026-07-17"},{"t":"Harlan - KY 1137 MP 2.36","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":232853.13,"d":"2026-07-17"},{"t":"Lot 3_Road Group 9","c":"Pike County","s":"KY","i":"Other","cat":"Roads & Bridges","f":236527.72,"d":"2026-07-17"},{"t":"Harlan - KY 1137 MP 2.14","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":504230.1,"d":"2026-07-17"},{"t":"Pack Branch Site 2","c":"Johnson County","s":"KY","i":"Other","cat":"Roads & Bridges","f":492251.25,"d":"2026-07-17"},{"t":"Bell - KY 1534 MP 2.5 & MP 3.59","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":273923.65,"d":"2026-07-17"},{"t":"Harlan - KY 179 MP 1.46, MP 1.62, MP 1.69 & MP 2.15","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":233885.43,"d":"2026-07-17"},{"t":"Harlan - KY 1137 MP 2.2","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":257913.2,"d":"2026-07-17"},{"t":"Harlan - KY 1556 MP 1.266 & MP 1.427","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":452693.76,"d":"2026-07-17"},{"t":"Simon Circle Roadway/Bridge","c":"Perry County","s":"KY","i":"Other","cat":"Roads & Bridges","f":367290.92,"d":"2026-07-17"},{"t":"DR-4860-0%-Incomplete-Newfound Rd Site 1-3; 5; 8-9; 13-15; 17; 23-District 3-Oneida","c":"Clay County","s":"KY","i":"Other","cat":"Roads & Bridges","f":451155.43,"d":"2026-07-17"},{"t":"Chavies Dunraven Sites 1 & 4(WTBC)","c":"Perry County","s":"KY","i":"Other","cat":"Roads & Bridges","f":320685.87,"d":"2026-07-17"},{"t":"Harlan - KY 2008 MP 0.60 & MP 1.30","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":438710.95,"d":"2026-07-17"},{"t":"Culverts - Whitley County Townwide","c":"Whitley County","s":"KY","i":"Other","cat":"Roads & Bridges","f":418600.65,"d":"2026-07-17"},{"t":"Letcher - KY 1862 MP 7.029","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":294335.92,"d":"2026-07-17"},{"t":"Bell - KY 2398 MP 0.11 & MP 0.42","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":278496.65,"d":"2026-07-17"},{"t":"Lawrence - KY 1760 MP 2, MP 2.100, MP 4.16, MP 4.17 GEOTECH","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":344617.47,"d":"2026-07-17"},{"t":"Harlan - KY 2430 MP 1.08 & MP 1.23","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":325875.54,"d":"2026-07-17"},{"t":"Harlan - KY 0568 MP 0.23","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":356677.71,"d":"2026-07-17"},{"t":"Martin - KY 292 MP 19.125 Soil Nail","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":275801.49,"d":"2026-07-17"},{"t":"Bell - KY 2011 MP 8.67, MP 8.69, MP 8.75 & MP 8.8","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":1044371.74,"d":"2026-07-17"},{"t":"Bell - KY 987 MP 18.66 & MP 19.34","c":"Statewide","s":"KY","i":"Other","cat":"Roads & Bridges","f":232023.56,"d":"2026-07-17"},{"t":"J James Audubon-Bunker Drains (WTBC)","c":"Franklin County","s":"KY","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":148980.99,"d":"2026-07-17"},{"t":"Ft Boonesborough, Barren River, Green River - (Lake Access) Sand (WTBC)","c":"Franklin County","s":"KY","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":454420.98,"d":"2026-07-17"},{"t":"EPM - Collections Department Sewer Pump Station Hauling","c":"Jefferson County","s":"KY","i":"Severe Storm(s)","cat":"Emergency Protective Measures","f":206589.76,"d":"2026-07-17"},{"t":"Green River-Campground Pedestals/WIFI (WTBC)","c":"Franklin County","s":"KY","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":178040.44,"d":"2026-07-17"},{"t":"Johnson - KY 825 MP 0.525","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":248767.68,"d":"2026-07-17"},{"t":"Road Repairs at Royalty Ridge Road","c":"Washington County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":229691.43,"d":"2026-07-17"},{"t":"Highview Pike, Salt Lick Rd and Hazy Downs Rd flood damage","c":"Marion County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":389804.38,"d":"2026-07-17"},{"t":"WTBC Embankments","c":"Johnson County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":155000.43,"d":"2026-07-17"},{"t":"LaRue County - Edlin Hill Road","c":"LaRue County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":312534.0,"d":"2026-07-17"},{"t":"Chestnut Ridge Rd. Site #1","c":"Rockcastle County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":228015.52,"d":"2026-07-17"},{"t":"Slope failure at Jones Run","c":"Franklin County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":146774.7,"d":"2026-07-17"},{"t":"Barth Hill Road","c":"Trimble County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":162200.25,"d":"2026-07-17"},{"t":"Gault Hollow Rd and St. Matthews Church Rd flood damage","c":"Marion County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":226803.09,"d":"2026-07-17"},{"t":"Breathitt - KY 1388 MP 0.52","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":119931.29,"d":"2026-07-17"},{"t":"Breathitt County 0% District 4 Damages","c":"Breathitt County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":136319.94,"d":"2026-07-17"},{"t":"Hammonds Fork Rd. Site #2 WC, Asphalt WTBC","c":"Rockcastle County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":128292.91,"d":"2026-07-17"},{"t":"Jackson - KY 89 MP 3.63","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":207793.86,"d":"2026-07-17"},{"t":"Rockcastle - KY 3274 MP 2.5","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":221449.78,"d":"2026-07-17"},{"t":"Highwater Road Slide 2","c":"Kenton County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":123166.05,"d":"2026-07-17"},{"t":"Rockcastle - KY 1249 MP 11.7","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":114666.03,"d":"2026-07-17"},{"t":"Breathitt County 0% District 3 Damages","c":"Breathitt County","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":151699.89,"d":"2026-07-17"},{"t":"Rockcastle - KY 1249 MP 11.6","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":106640.4,"d":"2026-07-17"},{"t":"Taylor - KY 744 MP 0.275","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":102150.61,"d":"2026-07-17"},{"t":"Johnson - KY 581 MP 5.532 Soil Nail","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":242036.03,"d":"2026-07-17"},{"t":"Shelby County School District Multiple Exterior Security Camera Damages","c":"Shelby County","s":"TN","i":"Winter Storm","cat":"Public Buildings & Equipment","f":224908.49,"d":"2026-07-17"},{"t":"Loberg Park","c":"Sharp County","s":"AR","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":1000890.09,"d":"2026-07-17"},{"t":"DR4873-AR LR Drainage District No 2 Water Control Facility Damages","c":"Pulaski County","s":"AR","i":"Severe Storm(s)","cat":"Water Control Facilities","f":266735.01,"d":"2026-07-17"},{"t":"001-Nodak Electric 4888","c":"Statewide","s":"ND","i":"Tornado","cat":"Public Utilities","f":334207.38,"d":"2026-07-17"},{"t":"NORTHERN PLAINS ELECTRIC POLE REPLACMENT 6 COUNTIES","c":"Statewide","s":"ND","i":"Tornado","cat":"Public Utilities","f":348287.75,"d":"2026-07-17"},{"t":"New Stickney earthen dam outlet structure and secondary breach damages","c":"Statewide","s":"SD","i":"Severe Storm(s)","cat":"Water Control Facilities","f":374450.46,"d":"2026-07-17"},{"t":"Ponca Creek Culvert","c":"Gregory County","s":"SD","i":"Other","cat":"Roads & Bridges","f":378301.24,"d":"2026-07-17"},{"t":"Management Costs","c":"Brunswick County","s":"NC","i":"Tropical Storm","cat":"Management Costs","f":176984.19,"d":"2026-07-17"},{"t":"City wide Debris Removal","c":"Durham County","s":"NC","i":"Severe Storm(s)","cat":"Debris Removal","f":207670.43,"d":"2026-07-17"},{"t":"Emergency Protective Measures","c":"Durham County","s":"NC","i":"Severe Storm(s)","cat":"Emergency Protective Measures","f":180582.59,"d":"2026-07-17"},{"t":"Debris Removal","c":"Person County","s":"NC","i":"Severe Storm(s)","cat":"Debris Removal","f":128693.5,"d":"2026-07-17"},{"t":"Orange Water and Sewer- Bolin Creek- Completed lane","c":"Orange County","s":"NC","i":"Severe Storm(s)","cat":"Public Utilities","f":673883.67,"d":"2026-07-17"},{"t":"Wastewater River Pump Station","c":"Orange County","s":"NC","i":"Severe Storm(s)","cat":"Public Utilities","f":590304.2,"d":"2026-07-17"},{"t":"Orange Water and Sewer - Water Treatment Plant - Fence Repair -Completed Lane","c":"Orange County","s":"NC","i":"Severe Storm(s)","cat":"Public Utilities","f":333540.71,"d":"2026-07-17"},{"t":"Anderson Stadium and Outdoor Track","c":"Orange County","s":"NC","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":459484.62,"d":"2026-07-17"},{"t":"Electrical distribution line damage","c":"Statewide","s":"IA","i":"Winter Storm","cat":"Public Utilities","f":1469578.33,"d":"2026-07-17"},{"t":"Parks group 1","c":"Douglas County","s":"NE","i":"Severe Storm(s)","cat":"Parks, Recreation & Other","f":2897905.98,"d":"2026-07-17"},{"t":"Recipient Category Z Management Cost Project","c":"Statewide","s":"MO","i":"Severe Storm(s)","cat":"Management Costs","f":1229121.12,"d":"2026-07-17"},{"t":"4796DR- Nagel Debris Removal","c":"Monona County","s":"IA","i":"Flood","cat":"Debris Removal","f":321822.47,"d":"2026-07-17"},{"t":"Demolition 404 Buyouts","c":"Sioux County","s":"IA","i":"Flood","cat":"Debris Removal","f":3090375.0,"d":"2026-07-17"},{"t":"4796_A_NW IA Flooding Debris Removal DOT System","c":"Statewide","s":"IA","i":"Flood","cat":"Debris Removal","f":1739362.2,"d":"2026-07-17"},{"t":"Racetrack","c":"Lyon County","s":"IA","i":"Flood","cat":"Parks, Recreation & Other","f":217571.12,"d":"2026-07-17"},{"t":"Naranjito (Municipio) Management Costs","c":"Naranjito","s":"PR","i":"Hurricane","cat":"Management Costs","f":3830972.45,"d":"2026-07-17"},{"t":"Veguitas Ward - La Grieta Sector - Roads","c":"Jayuya","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":637409.06,"d":"2026-07-17"},{"t":"Gripinas Ward - Etier Sector 2 - Road","c":"Jayuya","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":504876.33,"d":"2026-07-17"},{"t":"Gripinas Ward - Angel Vilella Sector - Road","c":"Jayuya","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":551856.96,"d":"2026-07-17"},{"t":"Management Costs","c":"Ozark County","s":"MO","i":"Severe Storm(s)","cat":"Management Costs","f":151658.68,"d":"2026-07-17"},{"t":"Management Costs","c":"Caldwell County","s":"NC","i":"Tropical Storm","cat":"Management Costs","f":1610645.51,"d":"2026-07-17"},{"t":"Gripinas Ward - Balinas Sector 5 - Road","c":"Jayuya","s":"PR","i":"Hurricane","cat":"Roads & Bridges","f":621937.58,"d":"2026-07-17"},{"t":"EPCUPRP 10 Biblioteca Encarnacion Valdes","c":"Ponce","s":"PR","i":"Earthquake","cat":"Public Buildings & Equipment","f":441140.54,"d":"2026-07-17"},{"t":"Management Costs","c":"Henderson County","s":"NC","i":"Tropical Storm","cat":"Management Costs","f":287269.49,"d":"2026-07-17"},{"t":"Weaverville, Town of PA Management Costs","c":"Buncombe County","s":"NC","i":"Tropical Storm","cat":"Management Costs","f":131935.79,"d":"2026-07-17"},{"t":"Management Costs","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Management Costs","f":122518.3,"d":"2026-07-17"},{"t":"La Resurrección Church Building Damage","c":"San Juan","s":"PR","i":"Earthquake","cat":"Public Buildings & Equipment","f":506209.22,"d":"2026-07-17"},{"t":"Management Costs","c":"Ponce","s":"PR","i":"Earthquake","cat":"Management Costs","f":1390243.8,"d":"2026-07-17"},{"t":"CMU Parking Area and Wooden Fence","c":"Madison County","s":"NC","i":"Tropical Storm","cat":"Parks, Recreation & Other","f":158757.25,"d":"2026-07-17"},{"t":"Crossnore Park","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Parks, Recreation & Other","f":144603.24,"d":"2026-07-17"},{"t":"DeBruhl Water Treatment Facility A/E","c":"Buncombe County","s":"NC","i":"Tropical Storm","cat":"Public Utilities","f":880697.55,"d":"2026-07-17"},{"t":"Mountain Electric Cooperative - 69kV Line & Replaced Meters","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Public Utilities","f":374148.9,"d":"2026-07-17"},{"t":"Morganton - Silver Creek Lift Station","c":"Burke County","s":"NC","i":"Tropical Storm","cat":"Public Utilities","f":605074.86,"d":"2026-07-17"},{"t":"Chimney Rock Village - (Relocation) Sewer, water, and fire hydrant System Damages from Lake Lure to Downtown CRV","c":"Rutherford County","s":"NC","i":"Tropical Storm","cat":"Public Utilities","f":2566448.1,"d":"2026-07-17"},{"t":"Marshall Fire Dept Facility_V1","c":"Madison County","s":"NC","i":"Tropical Storm","cat":"Public Buildings & Equipment","f":2142149.61,"d":"2026-07-17"},{"t":"Consolidated Building Contents Damages","c":"Rutherford County","s":"NC","i":"Tropical Storm","cat":"Public Buildings & Equipment","f":143419.42,"d":"2026-07-17"},{"t":"Parks Department Contents Replacement","c":"Buncombe County","s":"NC","i":"Tropical Storm","cat":"Public Buildings & Equipment","f":390431.09,"d":"2026-07-17"},{"t":"Two Culvert Damages","c":"Polk County","s":"NC","i":"Tropical Storm","cat":"Roads & Bridges","f":108756.26,"d":"2026-07-17"},{"t":"Div 11 - Watauga - SRs 1331/1333/1335/1337/1338/1355 (6 Sites)","c":"Statewide","s":"NC","i":"Tropical Storm","cat":"Roads & Bridges","f":2155213.66,"d":"2026-07-17"},{"t":"Townwide Roads","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Roads & Bridges","f":587255.7,"d":"2026-07-17"},{"t":"Timber Ridge Rd. Road Repairs","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Roads & Bridges","f":386456.67,"d":"2026-07-17"},{"t":"Sugar Mountain Village Road Repairs - Group 3","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Roads & Bridges","f":417985.48,"d":"2026-07-17"},{"t":"COA Potable Water Distribution - Emergency Repairs, Restoration, and Testing","c":"Buncombe County","s":"NC","i":"Tropical Storm","cat":"Emergency Protective Measures","f":7171401.8,"d":"2026-07-17"},{"t":"Div 13 - Yancey - Temporary Facilities","c":"Statewide","s":"NC","i":"Tropical Storm","cat":"Emergency Protective Measures","f":1152872.04,"d":"2026-07-17"},{"t":"Etowah Fire Cat B","c":"Henderson County","s":"NC","i":"Tropical Storm","cat":"Emergency Protective Measures","f":164400.07,"d":"2026-07-17"},{"t":"Avery County Temp Facilities 90% Companion to 1065621","c":"Avery County","s":"NC","i":"Tropical Storm","cat":"Emergency Protective Measures","f":415187.0,"d":"2026-07-17"},{"t":"Haywood County - Labor","c":"Haywood County","s":"NC","i":"Tropical Storm","cat":"Emergency Protective Measures","f":611925.96,"d":"2026-07-17"},{"t":"SMART - Burke County - PPDR","c":"Statewide","s":"NC","i":"Tropical Storm","cat":"Debris Removal","f":1537543.93,"d":"2026-07-17"},{"t":"SMART - Transylvania County - Waterway Debris Removal","c":"Statewide","s":"NC","i":"Tropical Storm","cat":"Debris Removal","f":2458427.3,"d":"2026-07-17"},{"t":"Bell County KY 74 MP 7.44 Roadway, Embankment, Guardrail, and Culvert","c":"Statewide","s":"KY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":175313.34,"d":"2026-07-17"},{"t":"Gravel Run 504","c":"Steuben County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":111362.49,"d":"2026-07-17"},{"t":"DEC Road: Cold Brook DR @ Warm Brook Crossing","c":"St. Lawrence County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":766204.5,"d":"2026-07-17"},{"t":"Highway Dpt: County Routes 25, 29, 35, 38","c":"St. Lawrence County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":113317.88,"d":"2026-07-17"},{"t":"Townwide Road Damage-Depuy","c":"Delaware County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":540539.38,"d":"2026-07-17"},{"t":"Lamphere Culverts, Embankments, Ditches, and Road Surface","c":"Steuben County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":302612.85,"d":"2026-07-17"},{"t":"Hulbert Roads, Ditches, and Culverts (576-583)","c":"Steuben County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":153339.79,"d":"2026-07-17"},{"t":"Small Project-Downsville Water System","c":"Delaware County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":162025.46,"d":"2026-07-17"},{"t":"Townwide Culvert/Cross Pipe Damage Set 2","c":"Steuben County","s":"NY","i":"Tropical Storm","cat":"Roads & Bridges","f":157856.95,"d":"2026-07-17"},{"t":"County Vehicles and Equipment","c":"Suffolk County","s":"NY","i":"Severe Storm(s)","cat":"Public Buildings & Equipment","f":130840.5,"d":"2026-07-17"},{"t":"St. James Storm Water Pipe Repairs","c":"Suffolk County","s":"NY","i":"Severe Storm(s)","cat":"Roads & Bridges","f":254572.5,"d":"2026-07-17"},{"t":"Otero County's Mesa Road Damages","c":"Otero County","s":"NM","i":"Severe Storm(s)","cat":"Roads & Bridges","f":541457.69,"d":"2026-07-17"},{"t":"Blue Mound Township Road & Ditches Damages","c":"Vernon County","s":"MO","i":"Severe Storm(s)","cat":"Roads & Bridges","f":498236.04,"d":"2026-07-17"},{"t":"Otero County's Mesa Road Damages - Completed","c":"Otero County","s":"NM","i":"Severe Storm(s)","cat":"Roads & Bridges","f":116223.83,"d":"2026-07-17"},{"t":"Emergency Protective Measures","c":"Statewide","s":"NE","i":"Severe Storm(s)","cat":"Emergency Protective Measures","f":288593.89,"d":"2026-07-17"},{"t":"City Cabin","c":"Jasper County","s":"IA","i":"Tornado","cat":"Public Buildings & Equipment","f":418448.68,"d":"2026-07-17"},{"t":"City's Fire Station","c":"Clay County","s":"IA","i":"Flood","cat":"Public Buildings & Equipment","f":211536.6,"d":"2026-07-17"},{"t":"Management Costs","c":"Gage County","s":"NE","i":"Severe Storm(s)","cat":"Management Costs","f":192216.27,"d":"2026-07-17"},{"t":"Grand Avenue Community Outreach Contents and Equipment","c":"Clay County","s":"IA","i":"Flood","cat":"Public Buildings & Equipment","f":472449.64,"d":"2026-07-17"},{"t":"Union Station","c":"Scott County","s":"IA","i":"Severe Storm(s)","cat":"Public Buildings & Equipment","f":1075654.52,"d":"2026-07-17"},{"t":"Management Costs","c":"Statewide","s":"NY","i":"Severe Storm(s)","cat":"Management Costs","f":5161914.07,"d":"2026-07-17"},{"t":"DR4843NM - NMDHSEM Management Costs (7%)","c":"Statewide","s":"NM","i":"Flood","cat":"Management Costs","f":8639975.96,"d":"2026-07-17"},{"t":"City of Springfield Management Costs","c":"Greene County","s":"MO","i":"Severe Storm(s)","cat":"Management Costs","f":143338.34,"d":"2026-07-17"},{"t":"(PW# 4274) US1SS15 - DRY-DOCK NO.1/CAISSON GATE & PUMP WELL NO.124","c":"NY","s":"NY","i":"Hurricane","cat":"Parks, Recreation & Other","f":12914808.3,"d":"2026-07-17"},{"t":"(PW# 4831) Management Contracting Labor Cost","c":"Statewide","s":"NY","i":"Hurricane","cat":"Direct Administrative Costs","f":27683758.86,"d":"2026-07-17"},{"t":"4867DR) Howell County (091-99091-00) -Management Costs","c":"Howell County","s":"MO","i":"Severe Storm(s)","cat":"Management Costs","f":102488.61,"d":"2026-07-17"}];
+  var META = {"generated_at": "Jul 22, 2026 · 11:32 UTC", "lookback_days": 120, "min_amount": 100000};
+
+  function fmtMoney(n){
+    var sign = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    if(n >= 1e9) return sign + '$' + (n/1e9).toFixed(2) + 'B';
+    if(n >= 1e6) return sign + '$' + (n/1e6).toFixed(2) + 'M';
+    if(n >= 1e3) return sign + '$' + (n/1e3).toFixed(0) + 'K';
+    return sign + '$' + n.toFixed(0);
+  }
+
+  document.getElementById('genAt').textContent = META.generated_at;
+
+  // ---- aggregate ----
+  var stateTotals = {}, catTotals = {}, statesSet = {};
+  var totalFederal = 0;
+  PROJECTS.forEach(function(p){
+    stateTotals[p.s] = (stateTotals[p.s]||0) + p.f;
+    catTotals[p.cat] = (catTotals[p.cat]||0) + p.f;
+    statesSet[p.s] = true;
+    totalFederal += p.f;
+  });
+  var numStates = Object.keys(statesSet).length;
+
+  // ---- KPI count-up ----
+  function countUp(el, target, fmt, dur){
+    dur = dur || 1200;
+    var start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var kpiFed = document.getElementById('kpiFed');
+  var kpiProj = document.getElementById('kpiProj');
+  var kpiStates = document.getElementById('kpiStates');
+  var kpiWindow = document.getElementById('kpiWindow');
+  if(reduceMotion){
+    kpiFed.textContent = fmtMoney(totalFederal);
+    kpiProj.textContent = PROJECTS.length;
+    kpiStates.textContent = numStates;
+    kpiWindow.textContent = META.lookback_days;
+  } else {
+    countUp(kpiFed, totalFederal, fmtMoney, 1400);
+    countUp(kpiProj, PROJECTS.length, function(v){return Math.round(v).toLocaleString();}, 1100);
+    countUp(kpiStates, numStates, function(v){return Math.round(v);}, 900);
+    countUp(kpiWindow, META.lookback_days, function(v){return Math.round(v);}, 900);
+  }
+
+  // ---- filter state ----
+  var activeState = null, activeCat = null;
+  var sortDir = 'desc';
+
+  function stateBarData(){
+    return Object.keys(stateTotals).map(function(s){return {key:s, val:stateTotals[s]};})
+      .sort(function(a,b){return b.val-a.val;}).slice(0,10);
+  }
+  function catBarData(){
+    return Object.keys(catTotals).map(function(c){return {key:c, val:catTotals[c]};})
+      .sort(function(a,b){return b.val-a.val;});
+  }
+
+  function renderBars(containerId, data, activeKey, kind, onClick){
+    var el = document.getElementById(containerId);
+    el.innerHTML = '';
+    var max = Math.max.apply(null, data.map(function(d){return d.val;}));
+    data.forEach(function(d, i){
+      var row = document.createElement('div');
+      row.className = 'barrow' + (activeKey === d.key ? ' active' : '');
+      row.innerHTML =
+        '<div class="lab" title="'+d.key+'">'+d.key+'</div>' +
+        '<div class="track"><div class="fill'+(kind==='cat'?' cat':'')+'" data-w="'+((d.val/max)*100).toFixed(1)+'"></div></div>' +
+        '<div class="val">'+fmtMoney(d.val)+'</div>';
+      row.addEventListener('click', function(){ onClick(d.key); });
+      el.appendChild(row);
+      var fillEl = row.querySelector('.fill');
+      setTimeout(function(){
+        fillEl.style.width = reduceMotion ? fillEl.getAttribute('data-w')+'%' : '0%';
+        if(!reduceMotion){
+          requestAnimationFrame(function(){
+            setTimeout(function(){ fillEl.style.width = fillEl.getAttribute('data-w')+'%'; }, 30);
+          });
+        }
+      }, i*40);
+    });
+  }
+
+  function updateClearChips(){
+    var cs = document.getElementById('clearState');
+    var cc = document.getElementById('clearCat');
+    if(activeState){ cs.classList.add('show'); document.getElementById('clearStateName').textContent = activeState; }
+    else cs.classList.remove('show');
+    if(activeCat){ cc.classList.add('show'); document.getElementById('clearCatName').textContent = activeCat; }
+    else cc.classList.remove('show');
+  }
+
+  function redrawBars(){
+    renderBars('stateBars', stateBarData(), activeState, 'state', function(key){
+      activeState = (activeState === key) ? null : key;
+      redrawBars(); redrawTable();
+    });
+    renderBars('catBars', catBarData(), activeCat, 'cat', function(key){
+      activeCat = (activeCat === key) ? null : key;
+      redrawBars(); redrawTable();
+    });
+    updateClearChips();
+  }
+
+  document.getElementById('clearState').addEventListener('click', function(){ activeState = null; redrawBars(); redrawTable(); });
+  document.getElementById('clearCat').addEventListener('click', function(){ activeCat = null; redrawBars(); redrawTable(); });
+
+  var CAP = 60;
+  function redrawTable(){
+    var filtered = PROJECTS.filter(function(p){
+      return (!activeState || p.s === activeState) && (!activeCat || p.cat === activeCat);
+    });
+    filtered.sort(function(a,b){ return sortDir==='desc' ? b.f - a.f : a.f - b.f; });
+    var shown = filtered.slice(0, CAP);
+    document.getElementById('explorerCount').textContent = 'showing ' + shown.length + ' of ' + filtered.length +
+      (filtered.length !== PROJECTS.length ? ' (filtered from 300)' : '');
+    var body = document.getElementById('projBody');
+    body.innerHTML = '';
+    shown.forEach(function(p, i){
+      var tr = document.createElement('tr');
+      tr.className = 'rowin';
+      tr.style.animationDelay = (Math.min(i,20)*18) + 'ms';
+      tr.innerHTML =
+        '<td class="ttl">'+escapeHtml(p.t)+'<div class="sub">'+escapeHtml(p.i)+' · obligated '+p.d+'</div></td>' +
+        '<td>'+escapeHtml(p.c)+', '+p.s+'</td>' +
+        '<td class="cat">'+escapeHtml(p.i)+'</td>' +
+        '<td class="cat">'+escapeHtml(p.cat)+'</td>' +
+        '<td class="num">'+fmtMoney(p.f)+'</td>';
+      body.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  document.getElementById('sortDesc').addEventListener('click', function(){
+    sortDir='desc';
+    this.classList.add('active');
+    document.getElementById('sortAsc').classList.remove('active');
+    redrawTable();
+  });
+  document.getElementById('sortAsc').addEventListener('click', function(){
+    sortDir='asc';
+    this.classList.add('active');
+    document.getElementById('sortDesc').classList.remove('active');
+    redrawTable();
+  });
+
+  // scroll-triggered bar growth (re-trigger fill widths when section enters view)
+  var barsAnimated = {states:false, cats:false};
+  function onIntersect(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        if(entry.target.id === 'states-section' && !barsAnimated.states){
+          barsAnimated.states = true;
+          renderBars('stateBars', stateBarData(), activeState, 'state', function(key){
+            activeState = (activeState === key) ? null : key; redrawBars(); redrawTable();
+          });
+        }
+        if(entry.target.id === 'cat-section' && !barsAnimated.cats){
+          barsAnimated.cats = true;
+          renderBars('catBars', catBarData(), activeCat, 'cat', function(key){
+            activeCat = (activeCat === key) ? null : key; redrawBars(); redrawTable();
+          });
+        }
+      }
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(onIntersect, {threshold:0.15});
+    io.observe(document.getElementById('states-section'));
+    io.observe(document.getElementById('cat-section'));
+    // Fail-safe: some in-app browsers expose IntersectionObserver but never fire it,
+    // which would leave both charts permanently blank. Draw them anyway.
+    setTimeout(function(){
+      if(!barsAnimated.states || !barsAnimated.cats){
+        barsAnimated.states = barsAnimated.cats = true;
+        redrawBars();
+      }
+    }, 1200);
+  } else {
+    redrawBars();
+  }
+
+  redrawTable();
+})();
+</script>
+</body>
+</html>
